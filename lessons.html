@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทเรียนภาษามลายู ม.1 | สื่อการเรียนรู้</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --islamic-green: #0b4d3c;
+            --islamic-green-dark: #073328;
+            --islamic-green-light: #1a7a5e;
+            --islamic-gold: #c9a227;
+            --islamic-gold-light: #e8c547;
+            --islamic-gold-pale: #f5e6b8;
+            --islamic-cream: #fdfaf2;
+            --islamic-cream-dark: #f5efdc;
+            --islamic-teal: #1e7a6e;
+            --islamic-text: #2c2416;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--islamic-cream);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(201, 162, 39, 0.06) 0%, transparent 20%),
+                radial-gradient(circle at 75% 75%, rgba(11, 77, 60, 0.06) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M20 20 L60 20 L60 60 L20 60 Z'/%3E%3Ccircle cx='40' cy='40' r='15'/%3E%3C/g%3E%3C/svg%3E");
+            color: var(--islamic-text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .islamic-border-top {
+            height: 8px;
+            background: repeating-linear-gradient(90deg, var(--islamic-gold) 0px, var(--islamic-gold) 15px, var(--islamic-green) 15px, var(--islamic-green) 30px);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--islamic-green-dark) 0%, var(--islamic-green) 50%, var(--islamic-green-light) 100%);
+            color: white;
+            padding: 1.8rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 8px 25px rgba(7, 51, 40, 0.35);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--islamic-gold);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.15' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        header > * { position: relative; z-index: 1; }
+
+        header h1 {
+            font-family: 'Amiri', 'Kanit', serif;
+            font-size: 2rem;
+            color: var(--islamic-gold-pale);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        header h1 i { color: var(--islamic-gold-light); margin-right: 10px; }
+
+        header p {
+            font-size: 1rem;
+            color: var(--islamic-cream);
+            opacity: 0.95;
+            margin-top: 0.3rem;
+        }
+
+        /* Back button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+            padding: 0.55rem 1.4rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 12px rgba(201, 162, 39, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .back-btn:hover { transform: translateY(-2px); }
+
+        /* Navigation */
+        nav {
+            background: var(--islamic-cream-dark);
+            box-shadow: 0 4px 12px rgba(7, 51, 40, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--islamic-gold);
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        nav ul li a {
+            display: inline-block;
+            padding: 0.9rem 1.1rem;
+            color: var(--islamic-green-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.25s;
+            border-bottom: 3px solid transparent;
+            border-radius: 8px 8px 0 0;
+        }
+
+        nav ul li a:hover {
+            background: rgba(201, 162, 39, 0.15);
+            border-bottom-color: var(--islamic-gold);
+            color: var(--islamic-green);
+        }
+
+        nav ul li a i { margin-right: 5px; color: var(--islamic-gold); }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--islamic-gold);
+            margin: 0.5rem 0 2rem;
+            letter-spacing: 2px;
+        }
+
+        /* Lesson Section */
+        .lesson {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(11, 77, 60, 0.08);
+            border: 2px solid var(--islamic-gold-pale);
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            scroll-margin-top: 80px;
+        }
+
+        .lesson::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--islamic-green), var(--islamic-gold), var(--islamic-green));
+        }
+
+        .lesson-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .lesson-number {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: 3px solid var(--islamic-gold);
+            flex-shrink: 0;
+        }
+
+        .lesson-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--islamic-green-dark);
+        }
+
+        .lesson-subtitle {
+            font-size: 0.95rem;
+            color: var(--islamic-teal);
+            font-weight: 400;
+        }
+
+        /* Lesson content layout */
+        .lesson-content {
+            display: grid;
+            grid-template-columns: 1fr 240px;
+            gap: 1.5rem;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-text h4 {
+            color: var(--islamic-green);
+            font-size: 1.1rem;
+            margin: 1rem 0 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lesson-text h4 i { color: var(--islamic-gold); }
+
+        .lesson-text p {
+            font-size: 0.95rem;
+            color: #4a4030;
+            margin-bottom: 0.7rem;
+        }
+
+        .lesson-text ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0.8rem;
+        }
+
+        .lesson-text ul li {
+            padding: 0.4rem 0 0.4rem 1.6rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .lesson-text ul li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--islamic-gold);
+            font-size: 0.8rem;
+        }
+
+        .lesson-illustration {
+            background: linear-gradient(135deg, #e8f5e9, #fff8e1);
+            border: 3px solid var(--islamic-gold);
+            border-radius: 18px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+        }
+
+        .lesson-illustration svg {
+            width: 100%;
+            height: auto;
+            max-height: 200px;
+        }
+
+        /* Vocabulary mini table */
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0 1rem;
+            font-size: 0.9rem;
+        }
+
+        .mini-table th {
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .mini-table th:first-child { border-radius: 10px 0 0 0; }
+        .mini-table th:last-child { border-radius: 0 10px 0 0; }
+
+        .mini-table td {
+            padding: 0.6rem 0.8rem;
+            border-bottom: 1px solid var(--islamic-gold-pale);
+        }
+
+        .mini-table tr:hover { background: rgba(201, 162, 39, 0.08); }
+        .mini-table .malay { font-weight: 600; color: var(--islamic-green-dark); }
+
+        /* Example box */
+        .example-box {
+            background: var(--islamic-cream-dark);
+            border-left: 5px solid var(--islamic-gold);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            border-right: 2px solid var(--islamic-gold-pale);
+            border-top: 2px solid var(--islamic-gold-pale);
+            border-bottom: 2px solid var(--islamic-gold-pale);
+        }
+
+        .example-box strong { color: var(--islamic-green-dark); }
+        .example-box .malay-sentence { font-weight: 600; color: var(--islamic-green); }
+        .example-box .read { color: var(--islamic-teal); font-style: italic; }
+
+        /* Exercise box */
+        .exercise-box {
+            background: linear-gradient(135deg, #fff9e6, #fffdf5);
+            border: 2px dashed var(--islamic-gold);
+            border-radius: 16px;
+            padding: 1.3rem 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .exercise-box h4 {
+            color: var(--islamic-green-dark);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exercise-box h4 i { color: var(--islamic-gold); }
+
+        .exercise-box ol {
+            padding-left: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .exercise-box ol li { margin-bottom: 0.5rem; }
+
+        .exercise-box .btn-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            border: 2px solid var(--islamic-gold);
+            margin-top: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .exercise-box .btn-check:hover {
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+        }
+
+        /* Divider */
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 2rem 0;
+            color: var(--islamic-gold);
+            font-size: 1.1rem;
+        }
+
+        .divider-ornament::before,
+        .divider-ornament::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--islamic-gold), transparent);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(135deg, var(--islamic-green-dark) 0%, #0a2e23 100%);
+            color: var(--islamic-cream);
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--islamic-gold);
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        footer > * { position: relative; z-index: 1; }
+        footer i { color: var(--islamic-gold); margin: 0 4px; }
+
+        .footer-teacher {
+            margin-top: 1rem;
+            padding: 0.6rem 1.4rem;
+            border: 2px solid var(--islamic-gold);
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--islamic-gold-pale);
+            font-size: 0.9rem;
+            background: rgba(201, 162, 39, 0.1);
+        }
+
+        .footer-teacher strong { color: #fff; }
+
+        .footer-links {
+            margin-top: 0.6rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--islamic-cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--islamic-gold-light); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .lesson-content { grid-template-columns: 1fr; }
+            .lesson-illustration { order: -1; min-height: 160px; }
+            .lesson-illustration svg { max-height: 160px; }
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .lesson { padding: 1.3rem; }
+            .lesson-title { font-size: 1.2rem; }
+            .lesson-number { width: 45px; height: 45px; font-size: 1.2rem; }
+            nav ul li a { padding: 0.7rem 0.8rem; font-size: 0.8rem; }
+            .mini-table { font-size: 0.8rem; }
+            .mini-table th, .mini-table td { padding: 0.5rem 0.6rem; }
+            .bismillah { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="islamic-border-top"></div>
+
+    <!-- Header -->
+    <header>
+        <h1><i class="fas fa-book-open"></i> บทเรียนภาษามลายู</h1>
+        <p>รายวิชาภาษามลายู | ชั้นมัธยมศึกษาปีที่ 1 | Cikgu Nureeda Luebaesa</p>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> กลับหน้าหลัก</a>
+    </header>
+
+    <!-- Navigation to each lesson -->
+    <nav>
+        <ul>
+            <li><a href="#lesson1"><i class="fas fa-hand-peace"></i> บทที่ 1</a></li>
+            <li><a href="#lesson2"><i class="fas fa-user-friends"></i> บทที่ 2</a></li>
+            <li><a href="#lesson3"><i class="fas fa-users"></i> บทที่ 3</a></li>
+            <li><a href="#lesson4"><i class="fas fa-school"></i> บทที่ 4</a></li>
+            <li><a href="#lesson5"><i class="fas fa-shopping-basket"></i> บทที่ 5</a></li>
+            <li><a href="#lesson6"><i class="fas fa-clock"></i> บทที่ 6</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+
+        <!-- ================= Lesson 1: Greetings ================= -->
+        <section class="lesson" id="lesson1">
+            <div class="lesson-header">
+                <div class="lesson-number">1</div>
+                <div>
+                    <div class="lesson-title">การทักทาย (Salam)</div>
+                    <div class="lesson-subtitle">Ucapan Salam — การกล่าวคำทักทายในภาษามลายู</div>
+                </div>
+            </div>
+
+            <div class="lesson-content">
+                <div class="lesson-text">
+                    <h4><i class="fas fa-star"></i> จุดประสงค์</h4>
+                    <p>นักเรียนสามารถกล่าวคำทักทายและตอบรับคำทักทายในภาษามลายูได้อย่างถูกต้องและเหมาะสมกับกาลเวลา</p>
+
+                    <h4><i class="fas fa-comments"></i> คำทักทายที่ควรรู้</h4>
+                    <table class="mini-table">
+                        <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th></tr></thead>
+                        <tbody>
+                            <tr><td class="malay">Assalamualaikum</td><td>สันติสุขจงมีแด่ท่าน</td><td>อัสสลามุอะลัยกุม</td></tr>
+                            <tr><td class="malay">Waalaikumussalam</td><td>สันติสุขจงมีแด่ท่านเช่นกัน</td><td>วะอะลัยกุมุสสลาม</td></tr>
+                            <tr><td class="malay">Selamat pagi</td><td>สวัสดีตอนเช้า</td><td>เซอลามัต ปากี</td></tr>
+                            <tr><td class="malay">Selamat tengah hari</td><td>สวัสดีตอนกลางวัน</td><td>เซอลามัต เตองะฮ์ ฮารี</td></tr>
+                            <tr><td class="malay">Selamat petang</td><td>สวัสดีตอนบ่าย</td><td>เซอลามัต เปอตัง</td></tr>
+                            <tr><td class="malay">Selamat malam</td><td>สวัสดีตอนกลางคืน</td><td>เซอลามัต มาลัม</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4><i class="fas fa-hand-peace"></i> มารยาทในการทักทาย</h4>
+                    <ul>
+                        <li>กล่าว <strong>Assalamualaikum</strong> เมื่อพบกัน</li>
+                        <li>ตอบกลับด้วย <strong>Waalaikumussalam</strong></li>
+                        <li>ใช้ <strong>Selamat pagi</strong> ก่อนเที่ยง, <strong>Selamat petang</strong> หลังเที่ยง</li>
+                        <li>การสัมผัสมือ (salam) ใช้ระหว่างเพศเดียวกัน</li>
+                    </ul>
+                </div>
+
+                <div class="lesson-illustration">
+                    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="65" cy="60" r="18" fill="#f5d6b8"/>
+                        <path d="M47 60 Q47 42 65 42 Q83 42 83 60" stroke="#2c2416" stroke-width="4" fill="none"/>
+                        <circle cx="60" cy="61" r="2" fill="#2c2416"/>
+                        <circle cx="70" cy="61" r="2" fill="#2c2416"/>
+                        <path d="M60 70 Q65 74 70 70" stroke="#a65a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <path d="M51 82 L51 130 L79 130 L79 82 Z" fill="#4b7bec"/>
+                        <circle cx="135" cy="60" r="18" fill="#f5d6b8"/>
+                        <path d="M117 60 Q117 40 135 40 Q153 40 153 60 L153 74 Q153 84 135 84 Q117 84 117 74 Z" fill="#fd79a8"/>
+                        <circle cx="130" cy="61" r="2" fill="#2c2416"/>
+                        <circle cx="140" cy="61" r="2" fill="#2c2416"/>
+                        <path d="M130 70 Q135 74 140 70" stroke="#a65a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <path d="M121 82 L121 130 L149 130 L149 82 Z" fill="#20bf6b"/>
+                        <ellipse cx="100" cy="100" rx="10" ry="7" fill="#f5d6b8" transform="rotate(-20 100 100)"/>
+                        <ellipse cx="100" cy="100" rx="10" ry="7" fill="#f5d6b8" transform="rotate(20 100 100)"/>
+                        <ellipse cx="100" cy="25" rx="52" ry="15" fill="#0b4d3c"/>
+                        <text x="100" y="30" text-anchor="middle" font-size="9" fill="#f5e6b8" font-weight="bold" font-family="sans-serif">Assalamualaikum!</text>
+                        <path d="M82 37 L78 48 L90 42" fill="#0b4d3c"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <strong>ตัวอย่างบทสนทนา:</strong><br>
+                อะห์หมัด: <span class="malay-sentence">Assalamualaikum, apa khabar?</span> <span class="read">(อัสสลามุอะลัยกุม อาปา คาบาร์)</span><br>
+                ฟาติมะห์: <span class="malay-sentence">Waalaikumussalam, khabar baik, terima kasih.</span> <span class="read">(วะอะลัยกุมุสสลาม คาบาร์ บาอิก เตอรีมา กาซิฮ์)</span>
+            </div>
+
+            <div class="exercise-box">
+                <h4><i class="fas fa-pencil-alt"></i> แบบฝึกหัดท้ายบท</h4>
+                <ol>
+                    <li>จงเขียนคำทักทาย <em>Selamat pagi</em> พร้อมคำอ่านภาษาไทย</li>
+                    <li>ถ้าเพื่อนกล่าว <em>Assalamualaikum</em> เราควรตอบว่าอะไร?</li>
+                    <li>คำว่า <em>Apa khabar?</em> แปลว่าอะไร และควรตอบอย่างไร?</li>
+                </ol>
+                <a href="#" class="btn-check"><i class="fas fa-check-circle"></i> ตรวจคำตอบ</a>
+            </div>
+        </section>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Lesson 2: Introduce yourself ================= -->
+        <section class="lesson" id="lesson2">
+            <div class="lesson-header">
+                <div class="lesson-number">2</div>
+                <div>
+                    <div class="lesson-title">การแนะนำตนเอง (Memperkenalkan Diri)</div>
+                    <div class="lesson-subtitle">บอกชื่อ อายุ ที่อยู่ และชั้นเรียน</div>
+                </div>
+            </div>
+
+            <div class="lesson-content">
+                <div class="lesson-text">
+                    <h4><i class="fas fa-star"></i> จุดประสงค์</h4>
+                    <p>นักเรียนสามารถแนะนำตนเองเป็นภาษามลายูได้ ทั้งชื่อ อายุ ที่อยู่ และชั้นเรียน</p>
+
+                    <h4><i class="fas fa-comments"></i> ประโยคแนะนำตัว</h4>
+                    <table class="mini-table">
+                        <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th></tr></thead>
+                        <tbody>
+                            <tr><td class="malay">Nama saya...</td><td>ฉันชื่อ...</td><td>นามา ซายา...</td></tr>
+                            <tr><td class="malay">Umur saya... tahun</td><td>ฉันอายุ... ปี</td><td>อูมูร์ ซายา... ตาฮุน</td></tr>
+                            <tr><td class="malay">Saya tinggal di...</td><td>ฉันอาศัยอยู่ที่...</td><td>ซายา ติงกัล ดี...</td></tr>
+                            <tr><td class="malay">Saya belajar di Tingkatan 1</td><td>ฉันเรียนอยู่ชั้น ม.1</td><td>ซายา เบอลาจาร์ ดี ติงกาตัน ซาตู</td></tr>
+                            <tr><td class="malay">Senang berkenalan</td><td>ยินดีที่ได้รู้จัก</td><td>เซอนัง เบอร์เกอนาลัน</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4><i class="fas fa-user-friends"></i> ตัวอย่างการแนะนำตัว</h4>
+                    <p><span class="malay-sentence" style="color:var(--islamic-green); font-weight:600;">Assalamualaikum. Nama saya Ahmad. Umur saya tiga belas tahun. Saya tinggal di Pattani. Saya belajar di Tingkatan 1. Senang berkenalan.</span></p>
+                    <p style="font-size:0.88rem; color:var(--islamic-teal);">(อัสสลามุอะลัยกุม นามา ซายา อะห์หมัด อูมูร์ ซายา ติกะ เบอลัส ตาฮุน ซายา ติงกัล ดี ปัตตานี ซายา เบอลาจาร์ ดี ติงกาตัน ซาตู เซอนัง เบอร์เกอนาลัน)</p>
+                </div>
+
+                <div class="lesson-illustration">
+                    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="65" r="22" fill="#f5d6b8"/>
+                        <path d="M78 65 Q78 42 100 42 Q122 42 122 65" stroke="#2c2416" stroke-width="4" fill="none"/>
+                        <circle cx="92" cy="67" r="2.5" fill="#2c2416"/>
+                        <circle cx="108" cy="67" r="2.5" fill="#2c2416"/>
+                        <path d="M92 78 Q100 84 108 78" stroke="#a65a3a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                        <path d="M80 92 L80 140 L120 140 L120 92 Z" fill="#e8c547"/>
+                        <rect x="87" y="100" width="26" height="16" rx="3" fill="white" stroke="#0b4d3c" stroke-width="1.5"/>
+                        <text x="100" y="111" text-anchor="middle" font-size="6" fill="#0b4d3c" font-weight="bold">AHMAD</text>
+                        <ellipse cx="155" cy="45" rx="42" ry="18" fill="#0b4d3c"/>
+                        <text x="155" y="50" text-anchor="middle" font-size="9" fill="#f5e6b8" font-weight="bold">Nama saya...</text>
+                        <path d="M130 60 L125 72 L140 65" fill="#0b4d3c"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4><i class="fas fa-pencil-alt"></i> แบบฝึกหัดท้ายบท</h4>
+                <ol>
+                    <li>จงแนะนำตนเองเป็นภาษามลายู 3 ประโยค (ชื่อ, อายุ, ที่อยู่)</li>
+                    <li>คำว่า <em>Umur</em> แปลว่าอะไร?</li>
+                    <li>เขียนคำว่า "ยินดีที่ได้รู้จัก" เป็นภาษามลายู</li>
+                </ol>
+                <a href="#" class="btn-check"><i class="fas fa-check-circle"></i> ตรวจคำตอบ</a>
+            </div>
+        </section>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Lesson 3: Family ================= -->
+        <section class="lesson" id="lesson3">
+            <div class="lesson-header">
+                <div class="lesson-number">3</div>
+                <div>
+                    <div class="lesson-title">ครอบครัวของฉัน (Keluarga Saya)</div>
+                    <div class="lesson-subtitle">สมาชิกในครอบครัวและการเล่าเรื่องครอบครัว</div>
+                </div>
+            </div>
+
+            <div class="lesson-content">
+                <div class="lesson-text">
+                    <h4><i class="fas fa-star"></i> จุดประสงค์</h4>
+                    <p>นักเรียนสามารถบอกชื่อสมาชิกในครอบครัวและเล่าเรื่องครอบครัวสั้น ๆ เป็นภาษามลายูได้</p>
+
+                    <h4><i class="fas fa-users"></i> คำศัพท์สมาชิกครอบครัว</h4>
+                    <table class="mini-table">
+                        <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th></tr></thead>
+                        <tbody>
+                            <tr><td class="malay">Ayah / Bapa</td><td>พ่อ</td><td>อายะฮ์ / บาปา</td></tr>
+                            <tr><td class="malay">Ibu / Emak</td><td>แม่</td><td>อีบู / เออมัก</td></tr>
+                            <tr><td class="malay">Abang</td><td>พี่ชาย</td><td>อาบัง</td></tr>
+                            <tr><td class="malay">Kakak</td><td>พี่สาว</td><td>กากัก</td></tr>
+                            <tr><td class="malay">Adik</td><td>น้อง</td><td>อาดิก</td></tr>
+                            <tr><td class="malay">Datuk</td><td>ปู่ / ตา</td><td>ดาตุก</td></tr>
+                            <tr><td class="malay">Nenek</td><td>ย่า / ยาย</td><td>เนเนก</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lesson-illustration">
+                    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="55" r="16" fill="#f5d6b8"/>
+                        <path d="M34 55 Q50 42 66 55" stroke="#2c2416" stroke-width="3.5" fill="none"/>
+                        <path d="M34 70 L34 120 L66 120 L66 70 Z" fill="#0b4d3c"/>
+                        <circle cx="90" cy="55" r="16" fill="#f5d6b8"/>
+                        <path d="M74 55 Q74 38 90 38 Q106 38 106 55 L106 68 Q106 76 90 76 Q74 76 74 68 Z" fill="#a55eea"/>
+                        <path d="M74 70 L74 120 L106 120 L106 70 Z" fill="#7d3cc7"/>
+                        <circle cx="130" cy="80" r="12" fill="#f5d6b8"/>
+                        <path d="M118 80 Q118 68 130 68 Q142 68 142 80" stroke="#2c2416" stroke-width="3" fill="none"/>
+                        <path d="M119 92 L119 125 L141 125 L141 92 Z" fill="#4b7bec"/>
+                        <circle cx="165" cy="82" r="12" fill="#f5d6b8"/>
+                        <path d="M153 82 Q153 70 165 70 Q177 70 177 82 L177 92 Q177 98 165 98 Q153 98 153 92 Z" fill="#fd79a8"/>
+                        <path d="M154 94 L154 128 L176 128 L176 94 Z" fill="#f06595"/>
+                        <path d="M92 145 Q92 137 100 137 Q108 137 108 145 Q108 137 116 137 Q124 137 124 145 Q124 155 108 163 Q92 155 92 145 Z" fill="#ff6b6b"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <strong>ตัวอย่างประโยค:</strong> <span class="malay-sentence">Keluarga saya ada empat orang. Ayah, ibu, adik dan saya.</span><br>
+                <span class="read">(เกอลูอาร์กา ซายา อาดา เอิมปัต โอรัง อายะฮ์ อีบู อาดิก ดัน ซายา)</span><br>
+                แปล: ครอบครัวของฉันมีสี่คน พ่อ แม่ น้อง และฉัน
+            </div>
+
+            <div class="exercise-box">
+                <h4><i class="fas fa-pencil-alt"></i> แบบฝึกหัดท้ายบท</h4>
+                <ol>
+                    <li>จงเขียนคำศัพท์ภาษามลายูของ "พ่อ" และ "แม่"</li>
+                    <li>ครอบครัวของฉันมี 5 คน เขียนเป็นภาษามลายู</li>
+                    <li>คำว่า <em>Adik</em> หมายถึงใคร?</li>
+                </ol>
+                <a href="#" class="btn-check"><i class="fas fa-check-circle"></i> ตรวจคำตอบ</a>
+            </div>
+        </section>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Lesson 4: School ================= -->
+        <section class="lesson" id="lesson4">
+            <div class="lesson-header">
+                <div class="lesson-number">4</div>
+                <div>
+                    <div class="lesson-title">โรงเรียนของฉัน (Sekolah Saya)</div>
+                    <div class="lesson-subtitle">สิ่งของในห้องเรียนและประโยคบอกเล่าเกี่ยวกับโรงเรียน</div>
+                </div>
+            </div>
+
+            <div class="lesson-content">
+                <div class="lesson-text">
+                    <h4><i class="fas fa-star"></i> จุดประสงค์</h4>
+                    <p>นักเรียนสามารถเรียกชื่อสิ่งของในห้องเรียนและพูดประโยคง่าย ๆ เกี่ยวกับโรงเรียนได้</p>
+
+                    <h4><i class="fas fa-school"></i> คำศัพท์ในโรงเรียน</h4>
+                    <table class="mini-table">
+                        <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th></tr></thead>
+                        <tbody>
+                            <tr><td class="malay">Buku</td><td>หนังสือ</td><td>บูคู</td></tr>
+                            <tr><td class="malay">Pensel</td><td>ดินสอ</td><td>เปนเซล</td></tr>
+                            <tr><td class="malay">Pen</td><td>ปากกา</td><td>เปน</td></tr>
+                            <tr><td class="malay">Meja</td><td>โต๊ะ</td><td>เมจา</td></tr>
+                            <tr><td class="malay">Kerusi</td><td>เก้าอี้</td><td>เกอรูซี</td></tr>
+                            <tr><td class="malay">Guru</td><td>ครู</td><td>กูรู</td></tr>
+                            <tr><td class="malay">Murid</td><td>นักเรียน</td><td>มูริด</td></tr>
+                            <tr><td class="malay">Kelas</td><td>ห้องเรียน</td><td>เกอลัส</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lesson-illustration">
+                    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="70" width="120" height="60" fill="#f5e6b8" stroke="#0b4d3c" stroke-width="2"/>
+                        <path d="M35 70 L100 30 L165 70 Z" fill="#1a7a5e"/>
+                        <rect x="55" y="85" width="14" height="18" fill="#4b7bec"/>
+                        <rect x="80" y="85" width="14" height="18" fill="#4b7bec"/>
+                        <rect x="105" y="85" width="14" height="18" fill="#4b7bec"/>
+                        <rect x="130" y="85" width="14" height="18" fill="#4b7bec"/>
+                        <rect x="92" y="100" width="16" height="30" fill="#8b6b3f"/>
+                        <rect x="99" y="20" width="2" height="15" fill="#8b6b3f"/>
+                        <path d="M101 20 L118 24 L101 28 Z" fill="#ff6b6b"/>
+                        <rect x="30" y="140" width="20" height="14" rx="1" fill="#e8c547" stroke="#c9a227" stroke-width="1.5"/>
+                        <rect x="65" y="140" width="20" height="14" rx="1" fill="#20bf6b" stroke="#0b4d3c" stroke-width="1.5"/>
+                        <rect x="100" y="140" width="20" height="14" rx="1" fill="#ff6b6b" stroke="#7a2e3a" stroke-width="1.5"/>
+                        <rect x="135" y="140" width="20" height="14" rx="1" fill="#4b7bec" stroke="#0b4d3c" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <strong>ตัวอย่างประโยค:</strong><br>
+                <span class="malay-sentence">Ini buku saya.</span> <span class="read">(อินี บูคู ซายา)</span> — นี่คือหนังสือของฉัน<br>
+                <span class="malay-sentence">Itu guru saya.</span> <span class="read">(อีตู กูรู ซายา)</span> — นั่นคือครูของฉัน<br>
+                <span class="malay-sentence">Saya belajar di kelas.</span> <span class="read">(ซายา เบอลาจาร์ ดี เกอลัส)</span> — ฉันเรียนอยู่ในห้องเรียน
+            </div>
+
+            <div class="exercise-box">
+                <h4><i class="fas fa-pencil-alt"></i> แบบฝึกหัดท้ายบท</h4>
+                <ol>
+                    <li>จงเขียนคำว่า "หนังสือ" "ดินสอ" และ "ครู" เป็นภาษามลายู</li>
+                    <li>แต่งประโยค "<em>Ini ... saya</em>" โดยเติมคำศัพท์ที่เรียนมา 2 ประโยค</li>
+                    <li>คำว่า <em>Murid</em> แปลว่าอะไร?</li>
+                </ol>
+                <a href="#" class="btn-check"><i class="fas fa-check-circle"></i> ตรวจคำตอบ</a>
+            </div>
+        </section>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Lesson 5: Shopping ================= -->
+        <section class="lesson" id="lesson5">
+            <div class="lesson-header">
+                <div class="lesson-number">5</div>
+                <div>
+                    <div class="lesson-title">การซื้อของ (Membeli Barang)</div>
+                    <div class="lesson-subtitle">บทสนทนาการซื้อขายและการถามราคา</div>
+                </div>
+            </div>
+
+            <div class="lesson-content">
+                <div class="lesson-text">
+                    <h4><i class="fas fa-star"></i> จุดประสงค์</h4>
+                    <p>นักเรียนสามารถสนทนาการซื้อขายง่าย ๆ ถามราคา และบอกจำนวนเงินเป็นภาษามลายูได้</p>
+
+                    <h4><i class="fas fa-shopping-basket"></i> ประโยคที่ใช้ในการซื้อของ</h4>
+                    <table class="mini-table">
+                        <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th></tr></thead>
+                        <tbody>
+                            <tr><td class="malay">Berapa harganya?</td><td>ราคาเท่าไหร่</td><td>เบอราปา ฮาร์กานยา</td></tr>
+                            <tr><td class="malay">Saya nak beli...</td><td>ฉันต้องการซื้อ...</td><td>ซายา นัก เบอลี...</td></tr>
+                            <tr><td class="malay">Mahal / Murah</td><td>แพง / ถูก</td><td>มาฮัล / มูราฮ์</td></tr>
+                            <tr><td class="malay">Boleh kurangkan?</td><td>ลดได้ไหม</td><td>โบเลห์ คูรังกัน</td></tr>
+                            <tr><td class="malay">Terima kasih</td><td>ขอบคุณ</td><td>เตอรีมา กาซิฮ์</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lesson-illustration">
+                    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="60" width="120" height="55" fill="#f5e6b8" stroke="#c9a227" stroke-width="2"/>
+                        <path d="M35 60 L45 38 L155 38 L165 60 Z" fill="#ff6b6b"/>
+                        <path d="M45 38 L55 60 M70 38 L80 60 M95 38 L105 60 M120 38 L130 60 M145 38 L155 60" stroke="#fff" stroke-width="2"/>
+                        <circle cx="60" cy="85" r="6" fill="#ff6b6b"/>
+                        <circle cx="80" cy="85" r="6" fill="#f7b731"/>
+                        <circle cx="100" cy="85" r="6" fill="#20bf6b"/>
+                        <circle cx="120" cy="85" r="6" fill="#a55eea"/>
+                        <circle cx="140" cy="85" r="6" fill="#ff6b6b"/>
+                        <circle cx="100" cy="115" r="10" fill="#f5d6b8"/>
+                        <path d="M90 115 Q90 105 100 105 Q110 105 110 115 L110 123 Q110 130 100 130 Q90 130 90 123 Z" fill="#0b4d3c"/>
+                        <circle cx="175" cy="105" r="10" fill="#f5d6b8"/>
+                        <path d="M165 105 Q165 95 175 95 Q185 95 185 105" stroke="#2c2416" stroke-width="3" fill="none"/>
+                        <path d="M167 115 L167 140 L183 140 L183 115 Z" fill="#4b7bec"/>
+                        <ellipse cx="30" cy="40" rx="28" ry="11" fill="white" stroke="#0b4d3c" stroke-width="1.5"/>
+                        <text x="30" y="44" text-anchor="middle" font-size="7" fill="#0b4d3c" font-weight="bold">Berapa?</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <strong>ตัวอย่างบทสนทนา:</strong><br>
+                ลูกค้า: <span class="malay-sentence">Berapa harganya?</span> <span class="read">(เบอราปา ฮาร์กานยา)</span> — ราคาเท่าไหร่<br>
+                แม่ค้า: <span class="malay-sentence">Lima ringgit.</span> — 5 ริงกิต<br>
+                ลูกค้า: <span class="malay-sentence">Boleh kurangkan?</span> — ลดได้ไหม<br>
+                แม่ค้า: <span class="malay-sentence">Boleh, empat ringgit.</span> — ได้ 4 ริงกิต
+            </div>
+
+            <div class="exercise-box">
+                <h4><i class="fas fa-pencil-alt"></i> แบบฝึกหัดท้ายบท</h4>
+                <ol>
+                    <li>จงเขียนคำว่า "ราคาเท่าไหร่" เป็นภาษามลายู</li>
+                    <li>คำว่า <em>Mahal</em> และ <em>Murah</em> แปลว่าอะไร</li>
+                    <li>แต่งบทสนทนาการซื้อของ 4 ประโยค</li>
+                </ol>
+                <a href="#" class="btn-check"><i class="fas fa-check-circle"></i> ตรวจคำตอบ</a>
+            </div>
+        </section>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Lesson 6: Time & Days ================= -->
+        <section class="lesson" id="lesson6">
+            <div class="lesson-header">
+                <div class="lesson-number">6</div>
+                <div>
+                    <div class="lesson-title">เวลาและวัน (Masa dan Hari)</div>
+                    <div class="lesson-subtitle">การบอกเวลา วันในสัปดาห์ และเดือน</div>
+                </div>
+            </div>
+
+            <div class="lesson-content">
+                <div class="lesson-text">
+                    <h4><i class="fas fa-star"></i> จุดประสงค์</h4>
+                    <p>นักเรียนสามารถบอกวันในสัปดาห์และใช้ประโยคเกี่ยวกับเวลาเป็นภาษามลายูได้</p>
+
+                    <h4><i class="fas fa-clock"></i> วันในสัปดาห์</h4>
+                    <table class="mini-table">
+                        <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th></tr></thead>
+                        <tbody>
+                            <tr><td class="malay">Isnin</td><td>วันจันทร์</td><td>อิศนิน</td></tr>
+                            <tr><td class="malay">Selasa</td><td>วันอังคาร</td><td>เซอลาซา</td></tr>
+                            <tr><td class="malay">Rabu</td><td>วันพุธ</td><td>ราบู</td></tr>
+                            <tr><td class="malay">Khamis</td><td>วันพฤหัสบดี</td><td>คามิศ</td></tr>
+                            <tr><td class="malay">Jumaat</td><td>วันศุกร์</td><td>ญูมาอัต</td></tr>
+                            <tr><td class="malay">Sabtu</td><td>วันเสาร์</td><td>ซับตู</td></tr>
+                            <tr><td class="malay">Ahad</td><td>วันอาทิตย์</td><td>อาฮัด</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4><i class="fas fa-calendar-day"></i> คำบอกเวลา</h4>
+                    <p><span class="malay-sentence">Hari ini</span> = วันนี้ | <span class="malay-sentence">Esok</span> = พรุ่งนี้ | <span class="malay-sentence">Semalam</span> = เมื่อวาน</p>
+                </div>
+
+                <div class="lesson-illustration">
+                    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="80" r="40" fill="white" stroke="#0b4d3c" stroke-width="4"/>
+                        <circle cx="60" cy="80" r="34" fill="#f5e6b8"/>
+                        <line x1="60" y1="50" x2="60" y2="57" stroke="#0b4d3c" stroke-width="2"/>
+                        <line x1="60" y1="103" x2="60" y2="110" stroke="#0b4d3c" stroke-width="2"/>
+                        <line x1="30" y1="80" x2="37" y2="80" stroke="#0b4d3c" stroke-width="2"/>
+                        <line x1="83" y1="80" x2="90" y2="80" stroke="#0b4d3c" stroke-width="2"/>
+                        <line x1="60" y1="80" x2="60" y2="57" stroke="#0b4d3c" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="60" y1="80" x2="76" y2="80" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="60" cy="80" r="3" fill="#0b4d3c"/>
+                        <rect x="130" y="90" width="55" height="40" fill="#1a7a5e"/>
+                        <path d="M130 90 Q130 60 157 60 Q185 60 185 90 Z" fill="#c9a227"/>
+                        <rect x="150" y="105" width="14" height="25" fill="#8b6b3f"/>
+                        <circle cx="157" cy="55" r="3" fill="#c9a227"/>
+                        <path d="M155 20 Q148 20 148 27 Q148 34 155 34 Q150 32 150 27 Q150 22 155 20 Z" fill="#c9a227"/>
+                        <circle cx="162" cy="24" r="1.5" fill="#c9a227"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <strong>ตัวอย่างประโยค:</strong><br>
+                <span class="malay-sentence">Hari ini hari Jumaat.</span> <span class="read">(ฮารี อินี ฮารี ญูมาอัต)</span> — วันนี้เป็นวันศุกร์<br>
+                <span class="malay-sentence">Esok hari Sabtu.</span> <span class="read">(เอโซก ฮารี ซับตู)</span> — พรุ่งนี้เป็นวันเสาร์
+            </div>
+
+            <div class="exercise-box">
+                <h4><i class="fas fa-pencil-alt"></i> แบบฝึกหัดท้ายบท</h4>
+                <ol>
+                    <li>จงเขียนวันทั้ง 7 ในภาษามลายู</li>
+                    <li>วันนี้วันอะไร เขียนเป็นภาษามลายู</li>
+                    <li>คำว่า <em>Semalam</em> และ <em>Esok</em> แปลว่าอะไร</li>
+                </ol>
+                <a href="#" class="btn-check"><i class="fas fa-check-circle"></i> ตรวจคำตอบ</a>
+            </div>
+        </section>
+
+        <!-- Bottom navigation -->
+        <div style="text-align:center; margin-top: 2rem;">
+            <a href="index.html" class="back-btn" style="font-size:1rem; padding:0.7rem 2rem;">
+                <i class="fas fa-home"></i> กลับหน้าหลัก
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><i class="fas fa-mosque"></i> สื่อการเรียนรู้ภาษามลายู ชั้นมัธยมศึกษาปีที่ 1</p>
+        <div class="footer-links">
+            <a href="index.html"><i class="fas fa-home"></i> หน้าหลัก</a>
+            <a href="lessons.html"><i class="fas fa-book-open"></i> บทเรียน</a>
+            <a href="index.html#vocab"><i class="fas fa-book"></i> คำศัพท์</a>
+            <a href="mailto:cikgu.nureeda@example.com"><i class="fas fa-envelope"></i> ติดต่อ</a>
+        </div>
+        <div class="footer-teacher">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>ผู้สอน: <strong>Cikgu Nureeda Luebaesa</strong></span>
+        </div>
+        <p style="margin-top: 1rem; opacity: 0.7; font-size: 0.8rem;">
+            <i class="fas fa-heart"></i> พัฒนาเพื่อการเรียนรู้อย่างมีความสุข | กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ
+        </p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จุดประสงค์การเรียนรู้ | ภาษามลายู ม.1</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --islamic-green: #0b4d3c;
+            --islamic-green-dark: #073328;
+            --islamic-green-light: #1a7a5e;
+            --islamic-gold: #c9a227;
+            --islamic-gold-light: #e8c547;
+            --islamic-gold-pale: #f5e6b8;
+            --islamic-cream: #fdfaf2;
+            --islamic-cream-dark: #f5efdc;
+            --islamic-teal: #1e7a6e;
+            --islamic-text: #2c2416;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--islamic-cream);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(201, 162, 39, 0.06) 0%, transparent 20%),
+                radial-gradient(circle at 75% 75%, rgba(11, 77, 60, 0.06) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M20 20 L60 20 L60 60 L20 60 Z'/%3E%3Ccircle cx='40' cy='40' r='15'/%3E%3C/g%3E%3C/svg%3E");
+            color: var(--islamic-text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .islamic-border-top {
+            height: 8px;
+            background: repeating-linear-gradient(90deg, var(--islamic-gold) 0px, var(--islamic-gold) 15px, var(--islamic-green) 15px, var(--islamic-green) 30px);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--islamic-green-dark) 0%, var(--islamic-green) 50%, var(--islamic-green-light) 100%);
+            color: white;
+            padding: 1.8rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 8px 25px rgba(7, 51, 40, 0.35);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--islamic-gold);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.15' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        header > * { position: relative; z-index: 1; }
+
+        header h1 {
+            font-family: 'Amiri', 'Kanit', serif;
+            font-size: 2rem;
+            color: var(--islamic-gold-pale);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        header h1 i { color: var(--islamic-gold-light); margin-right: 10px; }
+
+        header p {
+            font-size: 1rem;
+            color: var(--islamic-cream);
+            opacity: 0.95;
+            margin-top: 0.3rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+            padding: 0.55rem 1.4rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 12px rgba(201, 162, 39, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .back-btn:hover { transform: translateY(-2px); }
+
+        /* Navigation */
+        nav {
+            background: var(--islamic-cream-dark);
+            box-shadow: 0 4px 12px rgba(7, 51, 40, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--islamic-gold);
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        nav ul li a {
+            display: inline-block;
+            padding: 0.9rem 1.1rem;
+            color: var(--islamic-green-dark);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.25s;
+            border-bottom: 3px solid transparent;
+            border-radius: 8px 8px 0 0;
+        }
+
+        nav ul li a:hover {
+            background: rgba(201, 162, 39, 0.15);
+            border-bottom-color: var(--islamic-gold);
+            color: var(--islamic-green);
+        }
+
+        nav ul li a i { margin-right: 5px; color: var(--islamic-gold); }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--islamic-gold);
+            margin: 0.5rem 0 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* Intro card */
+        .intro-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(11, 77, 60, 0.08);
+            border: 2px solid var(--islamic-gold-pale);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--islamic-green), var(--islamic-gold), var(--islamic-teal), var(--islamic-gold), var(--islamic-green));
+        }
+
+        .intro-card h2 {
+            font-size: 1.4rem;
+            color: var(--islamic-green-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .intro-card h2 i { color: var(--islamic-gold); }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            background: var(--islamic-cream-dark);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            border-left: 4px solid var(--islamic-gold);
+        }
+
+        .info-item .label {
+            font-size: 0.8rem;
+            color: var(--islamic-teal);
+            font-weight: 500;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-item .value {
+            font-size: 1rem;
+            color: var(--islamic-green-dark);
+            font-weight: 600;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--islamic-green-dark);
+            margin: 2rem 0 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 6px solid var(--islamic-gold);
+            padding-left: 18px;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title i { color: var(--islamic-gold); font-size: 1.4rem; }
+
+        /* Standard card */
+        .standard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(11, 77, 60, 0.07);
+            border: 2px solid var(--islamic-gold-pale);
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .standard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(11, 77, 60, 0.13);
+            border-color: var(--islamic-gold);
+        }
+
+        .standard-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .standard-badge {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border: 3px solid var(--islamic-gold);
+            flex-shrink: 0;
+        }
+
+        .standard-header h3 {
+            font-size: 1.2rem;
+            color: var(--islamic-green-dark);
+            line-height: 1.3;
+        }
+
+        .standard-header h3 small {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--islamic-teal);
+            font-weight: 400;
+            margin-top: 3px;
+        }
+
+        /* Indicator list */
+        .indicator-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+        }
+
+        .indicator-list li {
+            padding: 0.7rem 0 0.7rem 2rem;
+            position: relative;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed var(--islamic-gold-pale);
+            color: #3a3025;
+        }
+
+        .indicator-list li:last-child { border-bottom: none; }
+
+        .indicator-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+            color: var(--islamic-green-light);
+            font-size: 0.85rem;
+            background: var(--islamic-gold-pale);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .indicator-list li strong {
+            color: var(--islamic-green-dark);
+            font-weight: 600;
+        }
+
+        /* Learning outcomes grid */
+        .outcome-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .outcome-card {
+            background: var(--islamic-cream-dark);
+            border-radius: 16px;
+            padding: 1.2rem 1.3rem;
+            border: 2px solid var(--islamic-gold-pale);
+            transition: all 0.25s;
+        }
+
+        .outcome-card:hover {
+            border-color: var(--islamic-gold);
+            background: #fffdf5;
+        }
+
+        .outcome-card .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+            border: 2px solid var(--islamic-green);
+        }
+
+        .outcome-card h4 {
+            font-size: 1rem;
+            color: var(--islamic-green-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .outcome-card p {
+            font-size: 0.88rem;
+            color: #4a4030;
+            line-height: 1.5;
+        }
+
+        /* Course structure table */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(11, 77, 60, 0.07);
+            border: 2px solid var(--islamic-gold-pale);
+            background: white;
+        }
+
+        .structure-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        .structure-table th {
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            padding: 0.9rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .structure-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--islamic-gold-pale);
+            font-size: 0.9rem;
+            color: #3a3025;
+        }
+
+        .structure-table tr:last-child td { border-bottom: none; }
+
+        .structure-table tbody tr:hover { background: rgba(201, 162, 39, 0.08); }
+
+        .structure-table .unit-name { font-weight: 600; color: var(--islamic-green-dark); }
+
+        .structure-table .hours {
+            font-weight: 600;
+            color: var(--islamic-teal);
+            text-align: center;
+        }
+
+        .structure-table .total-row {
+            background: var(--islamic-gold-pale);
+        }
+
+        .structure-table .total-row td {
+            font-weight: 700;
+            color: var(--islamic-green-dark);
+            font-size: 0.95rem;
+        }
+
+        /* Evaluation criteria */
+        .eval-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .eval-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.3rem;
+            border: 2px solid var(--islamic-gold-pale);
+            text-align: center;
+            transition: all 0.25s;
+        }
+
+        .eval-card:hover {
+            border-color: var(--islamic-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(11, 77, 60, 0.1);
+        }
+
+        .eval-card .percent {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--islamic-green);
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .eval-card .percent small { font-size: 1.2rem; }
+
+        .eval-card .eval-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--islamic-green-dark);
+            margin: 0.4rem 0;
+        }
+
+        .eval-card .eval-detail {
+            font-size: 0.82rem;
+            color: #6b5d45;
+        }
+
+        /* Note box */
+        .note-box {
+            background: linear-gradient(135deg, #fff9e6, #fffdf5);
+            border: 2px dashed var(--islamic-gold);
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .note-box i {
+            color: var(--islamic-gold);
+            font-size: 1.4rem;
+            margin-top: 2px;
+        }
+
+        .note-box p {
+            font-size: 0.9rem;
+            color: #4a4030;
+            margin: 0;
+        }
+
+        .note-box strong { color: var(--islamic-green-dark); }
+
+        /* Divider */
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 2.5rem 0;
+            color: var(--islamic-gold);
+            font-size: 1.1rem;
+        }
+
+        .divider-ornament::before,
+        .divider-ornament::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--islamic-gold), transparent);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(135deg, var(--islamic-green-dark) 0%, #0a2e23 100%);
+            color: var(--islamic-cream);
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--islamic-gold);
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        footer > * { position: relative; z-index: 1; }
+        footer i { color: var(--islamic-gold); margin: 0 4px; }
+
+        .footer-teacher {
+            margin-top: 1rem;
+            padding: 0.6rem 1.4rem;
+            border: 2px solid var(--islamic-gold);
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--islamic-gold-pale);
+            font-size: 0.9rem;
+            background: rgba(201, 162, 39, 0.1);
+        }
+
+        .footer-teacher strong { color: #fff; }
+
+        .footer-links {
+            margin-top: 0.6rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--islamic-cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--islamic-gold-light); }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            border: 2px solid var(--islamic-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(11, 77, 60, 0.3);
+            transition: all 0.25s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99;
+        }
+
+        .back-to-top.show { opacity: 1; visibility: visible; }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .intro-card, .standard-card { padding: 1.3rem; }
+            .section-title { font-size: 1.3rem; }
+            nav ul li a { padding: 0.7rem 0.8rem; font-size: 0.78rem; }
+            .bismillah { font-size: 1.3rem; }
+            .standard-header h3 { font-size: 1.05rem; }
+            .indicator-list li { font-size: 0.88rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="islamic-border-top"></div>
+
+    <!-- Header -->
+    <header>
+        <h1><i class="fas fa-bullseye"></i> จุดประสงค์การเรียนรู้</h1>
+        <p>รายวิชาภาษามลายู | ชั้นมัธยมศึกษาปีที่ 1 | Cikgu Nureeda Luebaesa</p>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> กลับหน้าหลัก</a>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#course-info"><i class="fas fa-info-circle"></i> ข้อมูลรายวิชา</a></li>
+            <li><a href="#outcomes"><i class="fas fa-graduation-cap"></i> ผลการเรียนรู้</a></li>
+            <li><a href="#standards"><i class="fas fa-list-check"></i> ตัวชี้วัด</a></li>
+            <li><a href="#structure"><i class="fas fa-sitemap"></i> โครงสร้างรายวิชา</a></li>
+            <li><a href="#evaluation"><i class="fas fa-chart-line"></i> การวัดผล</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+
+        <!-- ================= Course Info ================= -->
+        <section id="course-info">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> ข้อมูลรายวิชา</h2>
+            <div class="intro-card">
+                <h2><i class="fas fa-book"></i> รายวิชา ภาษามลายูพื้นฐาน (Bahasa Melayu Asas)</h2>
+                <p style="font-size:0.95rem; color:#4a4030; margin-bottom:1rem;">
+                    รายวิชาเลือกในกลุ่มสาระการเรียนรู้ภาษาต่างประเทศ สำหรับนักเรียนชั้นมัธยมศึกษาปีที่ 1
+                    มุ่งเน้นทักษะการฟัง พูด อ่าน เขียนภาษามลายูเบื้องต้น เพื่อการสื่อสารในชีวิตประจำวัน
+                    และสร้างเจตคติที่ดีต่อวัฒนธรรมมาเลย์ที่ใกล้ชิดกับวัฒนธรรมไทย
+                </p>
+                <div class="intro-grid">
+                    <div class="info-item">
+                        <span class="label">รหัสวิชา</span>
+                        <span class="value">พม31101</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">กลุ่มสาระ</span>
+                        <span class="value">ภาษาต่างประเทศ</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">ระดับชั้น</span>
+                        <span class="value">มัธยมศึกษาปีที่ 1</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">เวลาเรียน</span>
+                        <span class="value">40 ชั่วโมง/ภาคเรียน</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">หน่วยกิต</span>
+                        <span class="value">1.0 หน่วยกิต</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">ภาคเรียน</span>
+                        <span class="value">ภาคเรียนที่ 1</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Learning Outcomes ================= -->
+        <section id="outcomes">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> ผลการเรียนรู้ที่คาดหวัง</h2>
+            <div class="intro-card">
+                <p style="font-size:0.95rem; color:#4a4030; margin-bottom:1rem;">
+                    เมื่อเรียนจบรายวิชานี้ นักเรียนจะสามารถ:
+                </p>
+                <div class="outcome-grid">
+                    <div class="outcome-card">
+                        <div class="num">1</div>
+                        <h4>ทักษะการฟัง–พูด</h4>
+                        <p>ฟังและพูดสื่อสารด้วยประโยคง่าย ๆ ในชีวิตประจำวัน ทั้งการทักทาย แนะนำตัว ถาม–ตอบเกี่ยวกับตนเอง ครอบครัว โรงเรียน และการซื้อของได้</p>
+                    </div>
+                    <div class="outcome-card">
+                        <div class="num">2</div>
+                        <h4>ทักษะการอ่าน–เขียน</h4>
+                        <p>อ่านและเขียนคำศัพท์ ประโยคสั้น ๆ เกี่ยวกับชีวิตประจำวันได้ถูกต้องตามหลักไวยากรณ์ภาษามลายูเบื้องต้น</p>
+                    </div>
+                    <div class="outcome-card">
+                        <div class="num">3</div>
+                        <h4>ความรู้ด้านคำศัพท์</h4>
+                        <p>รู้จักและใช้คำศัพท์พื้นฐานไม่น้อยกว่า 100 คำ ครอบคลุมหมวดตัวเลข ครอบครัว โรงเรียน การทักทาย เวลา สี และอาหาร</p>
+                    </div>
+                    <div class="outcome-card">
+                        <div class="num">4</div>
+                        <h4>ความเข้าใจวัฒนธรรม</h4>
+                        <p>เข้าใจและเห็นคุณค่าของวัฒนธรรมมาเลย์ ทั้งการทักทาย อาหาร การแต่งกาย และประเพณีที่ใกล้เคียงกับวัฒนธรรมไทย</p>
+                    </div>
+                    <div class="outcome-card">
+                        <div class="num">5</div>
+                        <h4>เจตคติต่อการเรียนรู้</h4>
+                        <p>มีเจตคติที่ดีและเห็นประโยชน์ของการเรียนภาษามลายู กล้าแสดงออก และใช้ภาษาสื่อสารอย่างมั่นใจ</p>
+                    </div>
+                    <div class="outcome-card">
+                        <div class="num">6</div>
+                        <h4>ทักษะการเรียนรู้ในศตวรรษที่ 21</h4>
+                        <p>ใช้เทคโนโลยีและแหล่งเรียนรู้ดิจิทัลในการฝึกภาษาได้อย่างมีประสิทธิภาพ ทำงานร่วมกับผู้อื่นได้</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Indicators ================= -->
+        <section id="standards">
+            <h2 class="section-title"><i class="fas fa-list-check"></i> ตัวชี้วัดตามหลักสูตรแกนกลาง</h2>
+            <p style="font-size:0.9rem; color:var(--islamic-teal); margin-bottom:1rem; padding-left:18px;">
+                <i class="fas fa-info-circle"></i> อ้างอิงหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ
+            </p>
+
+            <!-- สาระที่ 1 -->
+            <div class="standard-card">
+                <div class="standard-header">
+                    <div class="standard-badge">ต 1</div>
+                    <div>
+                        <h3>สาระที่ 1: ภาษาเพื่อการสื่อสาร
+                            <small>ใช้ภาษาต่างประเทศในการฟัง–พูด–อ่าน–เขียน แลกเปลี่ยนข้อมูลข่าวสาร แสดงความรู้สึกและความคิดเห็น</small>
+                        </h3>
+                    </div>
+                </div>
+                <ul class="indicator-list">
+                    <li><strong>ต 1.1 ม.1/1</strong> ปฏิบัติตามคำสั่ง คำขอร้อง คำแนะนำ และคำอธิบายง่าย ๆ ที่ฟังและอ่าน</li>
+                    <li><strong>ต 1.1 ม.1/2</strong> อ่านออกเสียงข้อความ นิทาน และบทร้อยกรองสั้น ๆ ถูกต้องตามหลักการอ่าน</li>
+                    <li><strong>ต 1.1 ม.1/3</strong> ระบุและเขียนสื่อความสัมพันธ์ของภาพกับคำ ประโยค หรือข้อความสั้น ๆ ถูกต้อง</li>
+                    <li><strong>ต 1.1 ม.1/4</strong> เลือก/ระบุภาพหรือสัญลักษณ์ตรงตามความหมายของกลุ่มคำ ประโยค หรือข้อความที่ฟังหรืออ่าน</li>
+                    <li><strong>ต 1.2 ม.1/1</strong> สนทนาโต้ตอบด้วยประโยคสั้น ๆ อย่างต่อเนื่อง เกี่ยวกับตนเอง ครอบครัว และเรื่องใกล้ตัว</li>
+                    <li><strong>ต 1.2 ม.1/4</strong> พูดและเขียนบรรยายเกี่ยวกับตนเอง กิจวัตรประจำวัน และประสบการณ์ใกล้ตัว</li>
+                    <li><strong>ต 1.3 ม.1/1</strong> พูดและเขียนเพื่อขอและให้ข้อมูล บรรยาย และแสดงความคิดเห็นเกี่ยวกับเรื่องที่ฟังหรืออ่าน</li>
+                </ul>
+            </div>
+
+            <!-- สาระที่ 2 -->
+            <div class="standard-card">
+                <div class="standard-header">
+                    <div class="standard-badge">ต 2</div>
+                    <div>
+                        <h3>สาระที่ 2: ภาษาและวัฒนธรรม
+                            <small>ใช้ภาษาต่างประเทศตามวัฒนธรรมของเจ้าของภาษา ความสัมพันธ์กับภาษาและวัฒนธรรมไทย</small>
+                        </h3>
+                    </div>
+                </div>
+                <ul class="indicator-list">
+                    <li><strong>ต 2.1 ม.1/1</strong> ใช้ภาษาต่างประเทศตามมารยาทสังคมและวัฒนธรรมของเจ้าของภาษา เช่น การทักทาย การกล่าวลา การขอบคุณ การขอโทษ</li>
+                    <li><strong>ต 2.1 ม.1/2</strong> อธิบายเกี่ยวกับเทศกาล วันสำคัญ งานฉลอง และชีวิตความเป็นอยู่ของเจ้าของภาษา</li>
+                    <li><strong>ต 2.1 ม.1/3</strong> เข้าร่วมกิจกรรมทางภาษาและวัฒนธรรมอย่างเหมาะสม</li>
+                    <li><strong>ต 2.2 ม.1/1</strong> เปรียบเทียบความเหมือนและความแตกต่างระหว่างการออกเสียงประโยค การใช้เครื่องหมายวรรคตอน และการลำดับคำของภาษาต่างประเทศกับภาษาไทย</li>
+                    <li><strong>ต 2.2 ม.1/2</strong> เปรียบเทียบความเหมือนและความแตกต่างระหว่างชีวิตความเป็นอยู่และวัฒนธรรมของเจ้าของภาษากับของไทย</li>
+                </ul>
+            </div>
+
+            <!-- สาระที่ 3 -->
+            <div class="standard-card">
+                <div class="standard-header">
+                    <div class="standard-badge">ต 3</div>
+                    <div>
+                        <h3>สาระที่ 3: ภาษากับความสัมพันธ์กับกลุ่มสาระการเรียนรู้อื่น
+                            <small>ใช้ภาษาต่างประเทศในการเชื่อมโยงความรู้กับกลุ่มสาระการเรียนรู้อื่น</small>
+                        </h3>
+                    </div>
+                </div>
+                <ul class="indicator-list">
+                    <li><strong>ต 3.1 ม.1/1</strong> ค้นคว้า รวบรวม และสรุปข้อมูล/ข้อเท็จจริงที่เกี่ยวข้องกับกลุ่มสาระการเรียนรู้อื่น จากแหล่งเรียนรู้ และนำเสนอด้วยการพูดหรือการเขียน</li>
+                </ul>
+            </div>
+
+            <!-- สาระที่ 4 -->
+            <div class="standard-card">
+                <div class="standard-header">
+                    <div class="standard-badge">ต 4</div>
+                    <div>
+                        <h3>สาระที่ 4: ภาษากับความสัมพันธ์กับชุมชนและโลก
+                            <small>ใช้ภาษาต่างประเทศในสถานการณ์ต่าง ๆ ทั้งในสถานศึกษา ชุมชน และสังคมโลก</small>
+                        </h3>
+                    </div>
+                </div>
+                <ul class="indicator-list">
+                    <li><strong>ต 4.1 ม.1/1</strong> ใช้ภาษาสื่อสารในสถานการณ์จริง/สถานการณ์จำลองที่เกิดขึ้นในห้องเรียน สถานศึกษา และชุมชน</li>
+                    <li><strong>ต 4.2 ม.1/1</strong> ใช้ภาษาต่างประเทศในการสืบค้นและรวบรวมข้อมูลต่าง ๆ จากสื่อและแหล่งการเรียนรู้ต่าง ๆ ในการศึกษาต่อและประกอบอาชีพ</li>
+                    <li><strong>ต 4.2 ม.1/2</strong> เผยแพร่/ประชาสัมพันธ์ข้อมูลข่าวสารของโรงเรียน ชุมชน และท้องถิ่นเป็นภาษาต่างประเทศ</li>
+                </ul>
+            </div>
+
+            <!-- คุณลักษณะอันพึงประสงค์ -->
+            <div class="standard-card">
+                <div class="standard-header">
+                    <div class="standard-badge"><i class="fas fa-heart" style="font-size:1.1rem;"></i></div>
+                    <div>
+                        <h3>คุณลักษณะอันพึงประสงค์
+                            <small>คุณลักษณะที่มุ่งปลูกฝังให้เกิดขึ้นในตัวผู้เรียน</small>
+                        </h3>
+                    </div>
+                </div>
+                <ul class="indicator-list">
+                    <li><strong>รักชาติ ศาสน์ กษัตริย์</strong> แสดงออกถึงความเป็นพลเมืองที่ดีและเคารพสถาบันชาติ ศาสนา พระมหากษัตริย์</li>
+                    <li><strong>ซื่อสัตย์สุจริต</strong> ปฏิบัติงานด้วยความซื่อตรง ไม่คดโกง</li>
+                    <li><strong>มีวินัย</strong> ตรงต่อเวลาและปฏิบัติตามกฎระเบียบของห้องเรียน</li>
+                    <li><strong>ใฝ่เรียนรู้</strong> ตั้งใจเรียนและแสวงหาความรู้เพิ่มเติม</li>
+                    <li><strong>อยู่อย่างพอเพียง</strong> ใช้ทรัพยากรอย่างคุ้มค่าและประหยัด</li>
+                    <li><strong>มุ่งมั่นในการทำงาน</strong> ทำงานที่ได้รับมอบหมายอย่างเต็มความสามารถ</li>
+                    <li><strong>มีจิตสาธารณะ</strong> ช่วยเหลือเพื่อนและส่วนรวม</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Course Structure ================= -->
+        <section id="structure">
+            <h2 class="section-title"><i class="fas fa-sitemap"></i> โครงสร้างรายวิชา (40 ชั่วโมง)</h2>
+            <div class="table-wrap">
+                <table class="structure-table">
+                    <thead>
+                        <tr>
+                            <th style="width:8%;">หน่วยที่</th>
+                            <th style="width:42%;">ชื่อหน่วยการเรียนรู้</th>
+                            <th style="width:35%;">สาระสำคัญ</th>
+                            <th style="width:15%;">เวลา (ชม.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align:center;">1</td>
+                            <td class="unit-name">การทักทายและมารยาท (Salam dan Adab)</td>
+                            <td>คำทักทาย การตอบรับ มารยาทในการสนทนา</td>
+                            <td class="hours">6</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">2</td>
+                            <td class="unit-name">แนะนำตนเองและผู้อื่น (Memperkenalkan Diri)</td>
+                            <td>ชื่อ อายุ ที่อยู่ ชั้นเรียน อาชีพ</td>
+                            <td class="hours">6</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">3</td>
+                            <td class="unit-name">ครอบครัวของฉัน (Keluarga Saya)</td>
+                            <td>สมาชิกครอบครัว การเล่าเรื่องครอบครัว</td>
+                            <td class="hours">6</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">4</td>
+                            <td class="unit-name">โรงเรียนของฉัน (Sekolah Saya)</td>
+                            <td>สิ่งของในห้องเรียน บุคคลในโรงเรียน</td>
+                            <td class="hours">6</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">5</td>
+                            <td class="unit-name">การซื้อของ (Membeli Barang)</td>
+                            <td>บทสนทนาการซื้อขาย ตัวเลข ราคา</td>
+                            <td class="hours">6</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">6</td>
+                            <td class="unit-name">เวลาและวัน (Masa dan Hari)</td>
+                            <td>วัน เดือน เวลา การนัดหมาย</td>
+                            <td class="hours">6</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">7</td>
+                            <td class="unit-name">วัฒนธรรมมาเลย์ (Budaya Melayu)</td>
+                            <td>อาหาร การแต่งกาย เทศกาล ประเพณี</td>
+                            <td class="hours">4</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="3" style="text-align:right;">รวมทั้งสิ้น</td>
+                            <td class="hours">40</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note-box">
+                <i class="fas fa-lightbulb"></i>
+                <p><strong>หมายเหตุ:</strong> เวลาเรียน 40 ชั่วโมง/ภาคเรียน รวมการวัดและประเมินผลปลายภาคเรียน ทั้งนี้ขึ้นอยู่กับดุลพินิจของครูผู้สอนในการปรับเวลาให้เหมาะสมกับบริบทของผู้เรียน</p>
+            </div>
+        </section>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Evaluation ================= -->
+        <section id="evaluation">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> เกณฑ์การวัดและประเมินผล</h2>
+            <div class="eval-grid">
+                <div class="eval-card">
+                    <div class="percent">10<small>%</small></div>
+                    <div class="eval-label">คะแนนเก็บ (จิตพิสัย)</div>
+                    <div class="eval-detail">ความสนใจเรียน การมีส่วนร่วม การส่งงานตรงเวลา</div>
+                </div>
+                <div class="eval-card">
+                    <div class="percent">20<small>%</small></div>
+                    <div class="eval-label">แบบฝึกหัด / ใบงาน</div>
+                    <div class="eval-detail">งานในชั้นเรียน การบ้าน แบบฝึกหัดท้ายบท</div>
+                </div>
+                <div class="eval-card">
+                    <div class="percent">20<small>%</small></div>
+                    <div class="eval-label">กิจกรรมการเรียนรู้</div>
+                    <div class="eval-detail">บทบาทสมมติ เกม การนำเสนอ งานกลุ่ม</div>
+                </div>
+                <div class="eval-card">
+                    <div class="percent">20<small>%</small></div>
+                    <div class="eval-label">สอบกลางภาค</div>
+                    <div class="eval-detail">หน่วยที่ 1–3 (ทักทาย, แนะนำตัว, ครอบครัว)</div>
+                </div>
+                <div class="eval-card">
+                    <div class="percent">30<small>%</small></div>
+                    <div class="eval-label">สอบปลายภาค</div>
+                    <div class="eval-detail">หน่วยที่ 4–7 (โรงเรียน, ซื้อของ, เวลา, วัฒนธรรม)</div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <i class="fas fa-award"></i>
+                <p><strong>เกณฑ์การประเมิน:</strong> นักเรียนต้องได้คะแนนรวมไม่น้อยกว่า <strong>60%</strong> ของคะแนนเต็ม และมีเวลาเรียนไม่น้อยกว่า <strong>80%</strong> ของเวลาเรียนทั้งหมด จึงจะถือว่าผ่านรายวิชา</p>
+            </div>
+        </section>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- Bottom navigation -->
+        <div style="text-align:center; margin-top: 1rem;">
+            <a href="index.html" class="back-btn" style="font-size:1rem; padding:0.7rem 2rem;">
+                <i class="fas fa-home"></i> กลับหน้าหลัก
+            </a>
+        </div>
+    </div>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="กลับขึ้นด้านบน">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <p><i class="fas fa-mosque"></i> สื่อการเรียนรู้ภาษามลายู ชั้นมัธยมศึกษาปีที่ 1</p>
+        <div class="footer-links">
+            <a href="index.html"><i class="fas fa-home"></i> หน้าหลัก</a>
+            <a href="lessons.html"><i class="fas fa-book-open"></i> บทเรียน</a>
+            <a href="vocab.html"><i class="fas fa-book"></i> คำศัพท์</a>
+            <a href="objectives.html"><i class="fas fa-bullseye"></i> จุดประสงค์</a>
+            <a href="mailto:cikgu.nureeda@example.com"><i class="fas fa-envelope"></i> ติดต่อ</a>
+        </div>
+        <div class="footer-teacher">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>ผู้สอน: <strong>Cikgu Nureeda Luebaesa</strong></span>
+        </div>
+        <p style="margin-top: 1rem; opacity: 0.7; font-size: 0.8rem;">
+            <i class="fas fa-heart"></i> พัฒนาเพื่อการเรียนรู้อย่างมีความสุข | กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ
+        </p>
+    </footer>
+
+    <script>
+        // Back to top button visibility
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 400) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+</html>

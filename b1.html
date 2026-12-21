@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 1: การทักทาย | ภาษามลายู ม.1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --islamic-green: #0b4d3c; --islamic-green-dark: #073328; --islamic-green-light: #1a7a5e;
+            --islamic-gold: #c9a227; --islamic-gold-light: #e8c547; --islamic-gold-pale: #f5e6b8;
+            --islamic-cream: #fdfaf2; --islamic-cream-dark: #f5efdc; --islamic-teal: #1e7a6e; --islamic-text: #2c2416;
+        }
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--islamic-cream);
+            background-image: radial-gradient(circle at 25% 25%, rgba(201,162,39,0.06) 0%, transparent 20%),
+                radial-gradient(circle at 75% 75%, rgba(11,77,60,0.06) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M20 20 L60 20 L60 60 L20 60 Z'/%3E%3Ccircle cx='40' cy='40' r='15'/%3E%3C/g%3E%3C/svg%3E");
+            color: var(--islamic-text); line-height: 1.6; scroll-behavior: smooth;
+        }
+        .islamic-border-top { height: 8px; background: repeating-linear-gradient(90deg, var(--islamic-gold) 0px, var(--islamic-gold) 15px, var(--islamic-green) 15px, var(--islamic-green) 30px); }
+        header { background: linear-gradient(135deg, var(--islamic-green-dark) 0%, var(--islamic-green) 50%, var(--islamic-green-light) 100%); color: white; padding: 1.8rem 2rem 1.5rem; text-align: center; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; box-shadow: 0 8px 25px rgba(7,51,40,0.35); position: relative; overflow: hidden; border-bottom: 4px solid var(--islamic-gold); }
+        header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.15' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E"); z-index: 0; }
+        header > * { position: relative; z-index: 1; }
+        header h1 { font-family: 'Amiri', 'Kanit', serif; font-size: 1.9rem; color: var(--islamic-gold-pale); text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+        header h1 i { color: var(--islamic-gold-light); margin-right: 10px; }
+        header p { font-size: 0.95rem; color: var(--islamic-cream); opacity: 0.95; margin-top: 0.3rem; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light)); color: var(--islamic-green-dark); padding: 0.55rem 1.4rem; border-radius: 40px; text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-top: 1rem; box-shadow: 0 4px 12px rgba(201,162,39,0.4); transition: transform 0.2s; }
+        .back-btn:hover { transform: translateY(-2px); }
+        nav { background: var(--islamic-cream-dark); box-shadow: 0 4px 12px rgba(7,51,40,0.1); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--islamic-gold); }
+        nav ul { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.3rem; }
+        nav ul li a { display: inline-block; padding: 0.85rem 1rem; color: var(--islamic-green-dark); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: all 0.25s; border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0; }
+        nav ul li a:hover, nav ul li a.active { background: rgba(201,162,39,0.15); border-bottom-color: var(--islamic-gold); color: var(--islamic-green); }
+        nav ul li a i { margin-right: 5px; color: var(--islamic-gold); }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+        .bismillah { text-align: center; font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--islamic-gold); margin: 0.5rem 0 1.5rem; letter-spacing: 2px; }
+        .lesson { background: white; border-radius: 24px; padding: 2rem; box-shadow: 0 10px 25px rgba(11,77,60,0.08); border: 2px solid var(--islamic-gold-pale); margin-bottom: 2rem; position: relative; overflow: hidden; }
+        .lesson::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(90deg, var(--islamic-green), var(--islamic-gold), var(--islamic-green)); }
+        .lesson-header { display: flex; align-items: center; gap: 16px; margin-bottom: 1.2rem; flex-wrap: wrap; }
+        .lesson-number { width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light)); color: var(--islamic-gold-pale); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; border: 3px solid var(--islamic-gold); flex-shrink: 0; }
+        .lesson-title { font-size: 1.5rem; font-weight: 600; color: var(--islamic-green-dark); }
+        .lesson-subtitle { font-size: 0.95rem; color: var(--islamic-teal); font-weight: 400; }
+        .lesson-content { display: grid; grid-template-columns: 1fr 240px; gap: 1.5rem; align-items: start; margin-bottom: 1.5rem; }
+        .lesson-text h4 { color: var(--islamic-green); font-size: 1.1rem; margin: 1rem 0 0.5rem; display: flex; align-items: center; gap: 8px; }
+        .lesson-text h4 i { color: var(--islamic-gold); }
+        .lesson-text p { font-size: 0.95rem; color: #4a4030; margin-bottom: 0.7rem; }
+        .lesson-text ul { list-style: none; padding-left: 0; margin-bottom: 0.8rem; }
+        .lesson-text ul li { padding: 0.4rem 0 0.4rem 1.6rem; position: relative; font-size: 0.95rem; }
+        .lesson-text ul li::before { content: '◆'; position: absolute; left: 0; color: var(--islamic-gold); font-size: 0.8rem; }
+        .lesson-illustration { background: linear-gradient(135deg, #e8f5e9, #fff8e1); border: 3px solid var(--islamic-gold); border-radius: 18px; padding: 1rem; display: flex; align-items: center; justify-content: center; min-height: 200px; }
+        .lesson-illustration svg { width: 100%; height: auto; max-height: 200px; }
+        .mini-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1rem; font-size: 0.9rem; }
+        .mini-table th { background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light)); color: var(--islamic-gold-pale); padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+        .mini-table th:first-child { border-radius: 10px 0 0 0; }
+        .mini-table th:last-child { border-radius: 0 10px 0 0; }
+        .mini-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--islamic-gold-pale); }
+        .mini-table tr:hover { background: rgba(201,162,39,0.08); }
+        .mini-table .malay { font-weight: 600; color: var(--islamic-green-dark); }
+        .example-box { background: var(--islamic-cream-dark); border-left: 5px solid var(--islamic-gold); padding: 1rem 1.5rem; border-radius: 12px; margin-top: 1rem; font-size: 0.95rem; border-right: 2px solid var(--islamic-gold-pale); border-top: 2px solid var(--islamic-gold-pale); border-bottom: 2px solid var(--islamic-gold-pale); }
+        .example-box strong { color: var(--islamic-green-dark); }
+        .example-box .malay-sentence { font-weight: 600; color: var(--islamic-green); }
+        .example-box .read { color: var(--islamic-teal); font-style: italic; }
+        .exercise-box { background: linear-gradient(135deg, #fff9e6, #fffdf5); border: 2px dashed var(--islamic-gold); border-radius: 16px; padding: 1.3rem 1.5rem; margin-top: 1.5rem; }
+        .exercise-box h4 { color: var(--islamic-green-dark); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
+        .exercise-box h4 i { color: var(--islamic-gold); }
+        .exercise-box ol { padding-left: 1.5rem; font-size: 0.95rem; }
+        .exercise-box ol li { margin-bottom: 0.5rem; }
+        .nav-lessons { display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem; flex-wrap: wrap; }
+        .nav-lessons a { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light)); color: var(--islamic-gold-pale); padding: 0.7rem 1.5rem; border-radius: 40px; text-decoration: none; font-weight: 500; font-size: 0.9rem; border: 2px solid var(--islamic-gold); transition: all 0.25s; }
+        .nav-lessons a:hover { background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light)); color: var(--islamic-green-dark); transform: translateY(-2px); }
+        footer { text-align: center; padding: 2rem 1.5rem; background: linear-gradient(135deg, var(--islamic-green-dark) 0%, #0a2e23 100%); color: var(--islamic-cream); border-top-left-radius: 40px; border-top-right-radius: 40px; font-size: 0.9rem; position: relative; overflow: hidden; border-top: 4px solid var(--islamic-gold); margin-top: 2rem; }
+        footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E"); z-index: 0; }
+        footer > * { position: relative; z-index: 1; }
+        footer i { color: var(--islamic-gold); margin: 0 4px; }
+        .footer-links { margin-top: 0.6rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+        .footer-links a { color: var(--islamic-cream); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--islamic-gold-light); }
+        .footer-teacher { margin-top: 1rem; padding: 0.6rem 1.4rem; border: 2px solid var(--islamic-gold); border-radius: 30px; display: inline-flex; align-items: center; gap: 10px; color: var(--islamic-gold-pale); font-size: 0.9rem; background: rgba(201,162,39,0.1); }
+        .footer-teacher strong { color: #fff; }
+        @media (max-width: 768px) { .lesson-content { grid-template-columns: 1fr; } .lesson-illustration { order: -1; min-height: 160px; } .lesson-illustration svg { max-height: 160px; } }
+        @media (max-width: 600px) { header h1 { font-size: 1.4rem; } .lesson { padding: 1.3rem; } .lesson-title { font-size: 1.2rem; } .lesson-number { width: 45px; height: 45px; font-size: 1.2rem; } nav ul li a { padding: 0.65rem 0.7rem; font-size: 0.75rem; } .mini-table { font-size: 0.8rem; } .mini-table th, .mini-table td { padding: 0.5rem 0.6rem; } }
+    </style>
+</head>
+<body>
+    <div class="islamic-border-top"></div>
+    <header>
+        <h1><i class="fas fa-hand-peace"></i> บทที่ 1: การทักทาย</h1>
+        <p>Salam — การกล่าวคำทักทายในภาษามลายู | Cikgu Nureeda Luebaesa</p>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> กลับหน้าหลัก</a>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="lesson1.html" class="active"><i class="fas fa-hand-peace"></i> บทที่ 1</a></li>
+            <li><a href="lesson2.html"><i class="fas fa-user-friends"></i> บทที่ 2</a></li>
+            <li><a href="lesson3.html"><i class="fas fa-users"></i> บทที่ 3</a></li>
+            <li><a href="lesson4.html"><i class="fas fa-school"></i> บทที่ 4</a></li>
+            <li><a href="lesson5.html"><i class="fas fa-shopping-basket"></i> บทที่ 5</a></li>
+            <li><a href="lesson6.html"><i class="fas fa-clock"></i> บทที่ 6</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+        <section class="lesson">
+            <div class="lesson-header">
+                <div class="lesson-number">1</div>
+                <div>
+                    <div class="lesson-title">การทักทาย (Salam)</div>
+                    <div class="lesson-subtitle">Ucapan Salam — การกล่าวคำทักทายในภาษามลายู</div>
+                </div>
+            </div>
+            <div class="lesson-content">
+                <div class="lesson-text">
+                    <h4><i class="fas fa-star"></i> จุดประสงค์</h4>
+                    <p>นักเรียนสามารถกล่าวคำทักทายและตอบรับคำทักทายในภาษามลายูได้อย่างถูกต้องและเหมาะสมกับกาลเวลา</p>
+                    <h4><i class="fas fa-comments"></i> คำทักทายที่ควรรู้</h4>
+                    <table class="mini-table">
+                        <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th></tr></thead>
+                        <tbody>
+                            <tr><td class="malay">Assalamualaikum</td><td>สันติสุขจงมีแด่ท่าน</td><td>อัสสลามุอะลัยกุม</td></tr>
+                            <tr><td class="malay">Waalaikumussalam</td><td>สันติสุขจงมีแด่ท่านเช่นกัน</td><td>วะอะลัยกุมุสสลาม</td></tr>
+                            <tr><td class="malay">Selamat pagi</td><td>สวัสดีตอนเช้า</td><td>เซอลามัต ปากี</td></tr>
+                            <tr><td class="malay">Selamat tengah hari</td><td>สวัสดีตอนกลางวัน</td><td>เซอลามัต เตองะฮ์ ฮารี</td></tr>
+                            <tr><td class="malay">Selamat petang</td><td>สวัสดีตอนบ่าย</td><td>เซอลามัต เปอตัง</td></tr>
+                            <tr><td class="malay">Selamat malam</td><td>สวัสดีตอนกลางคืน</td><td>เซอลามัต มาลัม</td></tr>
+                        </tbody>
+                    </table>
+                    <h4><i class="fas fa-hand-peace"></i> มารยาทในการทักทาย</h4>
+                    <ul>
+                        <li>กล่าว <strong>Assalamualaikum</strong> เมื่อพบกัน</li>
+                        <li>ตอบกลับด้วย <strong>Waalaikumussalam</strong></li>
+                        <li>ใช้ <strong>Selamat pagi</strong> ก่อนเที่ยง, <strong>Selamat petang</strong> หลังเที่ยง</li>
+                        <li>การสัมผัสมือ (salam) ใช้ระหว่างเพศเดียวกัน</li>
+                    </ul>
+                </div>
+                <div class="lesson-illustration">
+                    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="65" cy="60" r="18" fill="#f5d6b8"/>
+                        <path d="M47 60 Q47 42 65 42 Q83 42 83 60" stroke="#2c2416" stroke-width="4" fill="none"/>
+                        <circle cx="60" cy="61" r="2" fill="#2c2416"/>
+                        <circle cx="70" cy="61" r="2" fill="#2c2416"/>
+                        <path d="M60 70 Q65 74 70 70" stroke="#a65a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <path d="M51 82 L51 130 L79 130 L79 82 Z" fill="#4b7bec"/>
+                        <circle cx="135" cy="60" r="18" fill="#f5d6b8"/>
+                        <path d="M117 60 Q117 40 135 40 Q153 40 153 60 L153 74 Q153 84 135 84 Q117 84 117 74 Z" fill="#fd79a8"/>
+                        <circle cx="130" cy="61" r="2" fill="#2c2416"/>
+                        <circle cx="140" cy="61" r="2" fill="#2c2416"/>
+                        <path d="M130 70 Q135 74 140 70" stroke="#a65a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <path d="M121 82 L121 130 L149 130 L149 82 Z" fill="#20bf6b"/>
+                        <ellipse cx="100" cy="100" rx="10" ry="7" fill="#f5d6b8" transform="rotate(-20 100 100)"/>
+                        <ellipse cx="100" cy="100" rx="10" ry="7" fill="#f5d6b8" transform="rotate(20 100 100)"/>
+                        <ellipse cx="100" cy="25" rx="52" ry="15" fill="#0b4d3c"/>
+                        <text x="100" y="30" text-anchor="middle" font-size="9" fill="#f5e6b8" font-weight="bold" font-family="sans-serif">Assalamualaikum!</text>
+                        <path d="M82 37 L78 48 L90 42" fill="#0b4d3c"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="example-box">
+                <strong>ตัวอย่างบทสนทนา:</strong><br>
+                อะห์หมัด: <span class="malay-sentence">Assalamualaikum, apa khabar?</span> <span class="read">(อัสสลามุอะลัยกุม อาปา คาบาร์)</span><br>
+                ฟาติมะห์: <span class="malay-sentence">Waalaikumussalam, khabar baik, terima kasih.</span> <span class="read">(วะอะลัยกุมุสสลาม คาบาร์ บาอิก เตอรีมา กาซิฮ์)</span>
+            </div>
+            <div class="exercise-box">
+                <h4><i class="fas fa-pencil-alt"></i> แบบฝึกหัดท้ายบท</h4>
+                <ol>
+                    <li>จงเขียนคำทักทาย <em>Selamat pagi</em> พร้อมคำอ่านภาษาไทย</li>
+                    <li>ถ้าเพื่อนกล่าว <em>Assalamualaikum</em> เราควรตอบว่าอะไร?</li>
+                    <li>คำว่า <em>Apa khabar?</em> แปลว่าอะไร และควรตอบอย่างไร?</li>
+                </ol>
+            </div>
+            <div class="nav-lessons">
+                <a href="lessons.html"><i class="fas fa-list"></i> บทเรียนทั้งหมด</a>
+                <a href="lesson2.html">บทถัดไป: แนะนำตนเอง <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p><i class="fas fa-mosque"></i> สื่อการเรียนรู้ภาษามลายู ชั้นมัธยมศึกษาปีที่ 1</p>
+        <div class="footer-links">
+            <a href="index.html"><i class="fas fa-home"></i> หน้าหลัก</a>
+            <a href="lessons.html"><i class="fas fa-book-open"></i> บทเรียน</a>
+            <a href="vocab.html"><i class="fas fa-book"></i> คำศัพท์</a>
+            <a href="activities.html"><i class="fas fa-gamepad"></i> กิจกรรม</a>
+        </div>
+        <div class="footer-teacher">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>ผู้สอน: <strong>Cikgu Nureeda Luebaesa</strong></span>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กิจกรรมและแบบฝึกหัด | ภาษามลายู ม.1</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --islamic-green: #0b4d3c;
+            --islamic-green-dark: #073328;
+            --islamic-green-light: #1a7a5e;
+            --islamic-gold: #c9a227;
+            --islamic-gold-light: #e8c547;
+            --islamic-gold-pale: #f5e6b8;
+            --islamic-cream: #fdfaf2;
+            --islamic-cream-dark: #f5efdc;
+            --islamic-teal: #1e7a6e;
+            --islamic-text: #2c2416;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--islamic-cream);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(201, 162, 39, 0.06) 0%, transparent 20%),
+                radial-gradient(circle at 75% 75%, rgba(11, 77, 60, 0.06) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M20 20 L60 20 L60 60 L20 60 Z'/%3E%3Ccircle cx='40' cy='40' r='15'/%3E%3C/g%3E%3C/svg%3E");
+            color: var(--islamic-text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .islamic-border-top {
+            height: 8px;
+            background: repeating-linear-gradient(90deg, var(--islamic-gold) 0px, var(--islamic-gold) 15px, var(--islamic-green) 15px, var(--islamic-green) 30px);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--islamic-green-dark) 0%, var(--islamic-green) 50%, var(--islamic-green-light) 100%);
+            color: white;
+            padding: 1.8rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 8px 25px rgba(7, 51, 40, 0.35);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--islamic-gold);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.15' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        header > * { position: relative; z-index: 1; }
+
+        header h1 {
+            font-family: 'Amiri', 'Kanit', serif;
+            font-size: 2rem;
+            color: var(--islamic-gold-pale);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        header h1 i { color: var(--islamic-gold-light); margin-right: 10px; }
+
+        header p {
+            font-size: 1rem;
+            color: var(--islamic-cream);
+            opacity: 0.95;
+            margin-top: 0.3rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+            padding: 0.55rem 1.4rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 12px rgba(201, 162, 39, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .back-btn:hover { transform: translateY(-2px); }
+
+        /* Navigation */
+        nav {
+            background: var(--islamic-cream-dark);
+            box-shadow: 0 4px 12px rgba(7, 51, 40, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--islamic-gold);
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        nav ul li a {
+            display: inline-block;
+            padding: 0.9rem 1.1rem;
+            color: var(--islamic-green-dark);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.25s;
+            border-bottom: 3px solid transparent;
+            border-radius: 8px 8px 0 0;
+        }
+
+        nav ul li a:hover {
+            background: rgba(201, 162, 39, 0.15);
+            border-bottom-color: var(--islamic-gold);
+            color: var(--islamic-green);
+        }
+
+        nav ul li a i { margin-right: 5px; color: var(--islamic-gold); }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--islamic-gold);
+            margin: 0.5rem 0 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* Intro */
+        .intro-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px rgba(11, 77, 60, 0.08);
+            border: 2px solid var(--islamic-gold-pale);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--islamic-green), var(--islamic-gold), var(--islamic-teal), var(--islamic-gold), var(--islamic-green));
+        }
+
+        .intro-card h2 {
+            font-size: 1.4rem;
+            color: var(--islamic-green-dark);
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .intro-card h2 i { color: var(--islamic-gold); }
+
+        .intro-card p {
+            font-size: 0.95rem;
+            color: #4a4030;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--islamic-green-dark);
+            margin: 2rem 0 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 6px solid var(--islamic-gold);
+            padding-left: 18px;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title i { color: var(--islamic-gold); font-size: 1.4rem; }
+
+        /* Activities grid */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(11, 77, 60, 0.08);
+            border: 2px solid var(--islamic-gold-pale);
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(11, 77, 60, 0.15);
+            border-color: var(--islamic-gold);
+        }
+
+        .activity-illustration {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #e8f5e9, #fff8e1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .activity-illustration svg {
+            height: 130px;
+            width: auto;
+            max-width: 90%;
+            transition: transform 0.4s;
+        }
+
+        .activity-card:hover .activity-illustration svg {
+            transform: scale(1.08);
+        }
+
+        .activity-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            padding: 0.25rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border: 2px solid var(--islamic-gold);
+            z-index: 2;
+        }
+
+        .activity-body {
+            padding: 1.3rem 1.4rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .activity-body h3 {
+            font-size: 1.15rem;
+            color: var(--islamic-green-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .activity-body h3 i {
+            color: var(--islamic-gold);
+            font-size: 1rem;
+        }
+
+        .activity-body p {
+            font-size: 0.9rem;
+            color: #4a4030;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .activity-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .activity-meta span {
+            background: var(--islamic-cream-dark);
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            color: var(--islamic-green);
+            border: 1px solid var(--islamic-gold-pale);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .activity-meta span i {
+            color: var(--islamic-gold);
+            font-size: 0.7rem;
+        }
+
+        .activity-body .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            padding: 0.55rem 1.3rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.88rem;
+            border: 2px solid var(--islamic-gold);
+            align-self: flex-start;
+            transition: all 0.25s;
+            box-shadow: 0 4px 12px rgba(11, 77, 60, 0.2);
+        }
+
+        .activity-body .btn:hover {
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+            transform: translateY(-2px);
+        }
+
+        .activity-body .btn:hover i {
+            color: var(--islamic-green-dark);
+        }
+
+        .activity-body .btn i {
+            font-size: 0.85rem;
+        }
+
+        /* Color variations for activity badges */
+        .activity-card:nth-child(1) .activity-badge { background: linear-gradient(135deg, #ff6b6b, #ee5a5a); }
+        .activity-card:nth-child(2) .activity-badge { background: linear-gradient(135deg, #f7b731, #e8a91e); color: #2c2416; }
+        .activity-card:nth-child(3) .activity-badge { background: linear-gradient(135deg, #20bf6b, #19a55a); }
+        .activity-card:nth-child(4) .activity-badge { background: linear-gradient(135deg, #4b7bec, #3a68d4); }
+        .activity-card:nth-child(5) .activity-badge { background: linear-gradient(135deg, #a55eea, #9243da); }
+        .activity-card:nth-child(6) .activity-badge { background: linear-gradient(135deg, #fd79a8, #f06595); }
+        .activity-card:nth-child(7) .activity-badge { background: linear-gradient(135deg, #1e7a6e, #0b4d3c); }
+        .activity-card:nth-child(8) .activity-badge { background: linear-gradient(135deg, #e8c547, #c9a227); color: #2c2416; }
+        .activity-card:nth-child(9) .activity-badge { background: linear-gradient(135deg, #6c5ce7, #5548c0); }
+
+        /* Info panel */
+        .info-panel {
+            background: var(--islamic-cream-dark);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 2px solid var(--islamic-gold-pale);
+            margin-bottom: 2rem;
+        }
+
+        .info-panel h3 {
+            font-size: 1.2rem;
+            color: var(--islamic-green-dark);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-panel h3 i { color: var(--islamic-gold); }
+
+        .info-panel ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.6rem;
+        }
+
+        .info-panel ul li {
+            font-size: 0.9rem;
+            color: #4a4030;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .info-panel ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--islamic-green-light);
+            font-size: 0.8rem;
+        }
+
+        /* Divider */
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 2.5rem 0;
+            color: var(--islamic-gold);
+            font-size: 1.1rem;
+        }
+
+        .divider-ornament::before,
+        .divider-ornament::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--islamic-gold), transparent);
+        }
+
+        /* Quote box */
+        .quote-box {
+            background: linear-gradient(135deg, var(--islamic-green-dark), var(--islamic-green));
+            color: var(--islamic-gold-pale);
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border: 2px solid var(--islamic-gold);
+            margin: 2rem 0;
+        }
+
+        .quote-box i {
+            color: var(--islamic-gold);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-box p {
+            font-size: 1rem;
+            font-style: italic;
+            font-family: 'Amiri', serif;
+            letter-spacing: 0.3px;
+        }
+
+        .quote-box .quote-source {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            font-style: normal;
+            opacity: 0.85;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(135deg, var(--islamic-green-dark) 0%, #0a2e23 100%);
+            color: var(--islamic-cream);
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--islamic-gold);
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        footer > * { position: relative; z-index: 1; }
+        footer i { color: var(--islamic-gold); margin: 0 4px; }
+
+        .footer-teacher {
+            margin-top: 1rem;
+            padding: 0.6rem 1.4rem;
+            border: 2px solid var(--islamic-gold);
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--islamic-gold-pale);
+            font-size: 0.9rem;
+            background: rgba(201, 162, 39, 0.1);
+        }
+
+        .footer-teacher strong { color: #fff; }
+
+        .footer-links {
+            margin-top: 0.6rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--islamic-cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--islamic-gold-light); }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            border: 2px solid var(--islamic-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(11, 77, 60, 0.3);
+            transition: all 0.25s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99;
+        }
+
+        .back-to-top.show { opacity: 1; visibility: visible; }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .section-title { font-size: 1.3rem; }
+            nav ul li a { padding: 0.7rem 0.8rem; font-size: 0.78rem; }
+            .bismillah { font-size: 1.3rem; }
+            .activities-grid { grid-template-columns: 1fr; }
+            .activity-illustration { height: 140px; }
+            .activity-illustration svg { height: 110px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="islamic-border-top"></div>
+
+    <!-- Header -->
+    <header>
+        <h1><i class="fas fa-gamepad"></i> กิจกรรมและแบบฝึกหัด</h1>
+        <p>รายวิชาภาษามลายู | ชั้นมัธยมศึกษาปีที่ 1 | Cikgu Nureeda Luebaesa</p>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> กลับหน้าหลัก</a>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#games"><i class="fas fa-puzzle-piece"></i> เกมภาษา</a></li>
+            <li><a href="#exercises"><i class="fas fa-pen"></i> แบบฝึกหัด</a></li>
+            <li><a href="#conversations"><i class="fas fa-comments"></i> บทสนทนา</a></li>
+            <li><a href="#projects"><i class="fas fa-lightbulb"></i> โครงงาน</a></li>
+            <li><a href="#resources"><i class="fas fa-link"></i> แหล่งเรียนรู้</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+
+        <!-- Intro -->
+        <div class="intro-card">
+            <h2><i class="fas fa-star"></i> ยินดีต้อนรับสู่ห้องกิจกรรม</h2>
+            <p>รวมเกม แบบฝึกหัด บทสนทนาจำลอง และกิจกรรมสร้างสรรค์ที่ออกแบบมาเพื่อฝึกทักษะภาษามลายูของนักเรียนชั้น ม.1 อย่างสนุกสนาน ทั้งการฟัง พูด อ่าน และเขียน</p>
+        </div>
+
+        <!-- ================= Games Section ================= -->
+        <h2 class="section-title" id="games"><i class="fas fa-puzzle-piece"></i> เกมภาษามลายู</h2>
+        <div class="activities-grid">
+
+            <!-- Game 1: Matching -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">เกม</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="20" y="40" width="50" height="50" rx="6" fill="#ff6b6b"/>
+                        <rect x="75" y="40" width="50" height="50" rx="6" fill="#f7b731"/>
+                        <rect x="130" y="40" width="50" height="50" rx="6" fill="#20bf6b"/>
+                        <rect x="20" y="95" width="50" height="50" rx="6" fill="#4b7bec"/>
+                        <rect x="75" y="95" width="50" height="50" rx="6" fill="#a55eea"/>
+                        <rect x="130" y="95" width="50" height="50" rx="6" fill="#fd79a8"/>
+                        <text x="45" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white" font-family="sans-serif">Satu</text>
+                        <text x="100" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white" font-family="sans-serif">Dua</text>
+                        <text x="155" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white" font-family="sans-serif">Tiga</text>
+                        <text x="45" y="127" text-anchor="middle" font-size="13" font-weight="bold" fill="white" font-family="sans-serif">หนึ่ง</text>
+                        <text x="100" y="127" text-anchor="middle" font-size="13" font-weight="bold" fill="white" font-family="sans-serif">สอง</text>
+                        <text x="155" y="127" text-anchor="middle" font-size="13" font-weight="bold" fill="white" font-family="sans-serif">สาม</text>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-puzzle-piece"></i> จับคู่คำศัพท์</h3>
+                    <p>จับคู่คำศัพท์ภาษามลายูกับความหมายภาษาไทย จำนวน 20 ข้อ ครอบคลุมหมวดตัวเลข ครอบครัว โรงเรียน และการทักทาย</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 15 นาที</span>
+                        <span><i class="fas fa-users"></i> เดี่ยว/คู่</span>
+                        <span><i class="fas fa-signal"></i> ง่าย</span>
+                    </div>
+                    <a href="https://wordwall.net/th/resource/17104630/malay-vocabulary" target="_blank" rel="noopener" class="btn"><i class="fas fa-play"></i> เล่นเกม</a>
+                </div>
+            </div>
+
+            <!-- Game 2: Memory Card -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">เกม</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="30" y="30" width="55" height="75" rx="8" fill="#0b4d3c" stroke="#c9a227" stroke-width="3"/>
+                        <text x="57" y="78" text-anchor="middle" font-size="28" fill="#c9a227" font-weight="bold">?</text>
+                        <rect x="115" y="30" width="55" height="75" rx="8" fill="#0b4d3c" stroke="#c9a227" stroke-width="3"/>
+                        <text x="142" y="78" text-anchor="middle" font-size="28" fill="#c9a227" font-weight="bold">?</text>
+                        <path d="M100 110 L100 130" stroke="#c9a227" stroke-width="3" stroke-dasharray="4,4"/>
+                        <circle cx="100" cy="138" r="6" fill="#c9a227"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-clone"></i> เกมความจำ (Memory Game)</h3>
+                    <p>เปิดการ์ดจับคู่คำศัพท์ภาษามลายูกับภาพ ฝึกความจำและทบทวนคำศัพท์จากบทเรียนที่ 1–6</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 10 นาที</span>
+                        <span><i class="fas fa-users"></i> เดี่ยว</span>
+                        <span><i class="fas fa-signal"></i> ง่าย</span>
+                    </div>
+                    <a href="https://wordwall.net/th/resource/17104630/malay-vocabulary" target="_blank" rel="noopener" class="btn"><i class="fas fa-play"></i> เล่นเกม</a>
+                </div>
+            </div>
+
+            <!-- Game 3: Quiz -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">เกม</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="20" width="120" height="110" rx="6" fill="white" stroke="#0b4d3c" stroke-width="3"/>
+                        <line x1="55" y1="40" x2="145" y2="40" stroke="#c9a227" stroke-width="2"/>
+                        <line x1="55" y1="55" x2="130" y2="55" stroke="#ccc" stroke-width="1.5"/>
+                        <line x1="55" y1="68" x2="140" y2="68" stroke="#ccc" stroke-width="1.5"/>
+                        <line x1="55" y1="81" x2="120" y2="81" stroke="#ccc" stroke-width="1.5"/>
+                        <circle cx="155" cy="115" r="20" fill="#20bf6b"/>
+                        <path d="M145 115 L152 122 L165 108" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="60" cy="110" r="5" fill="#ff6b6b"/>
+                        <circle cx="80" cy="110" r="5" fill="#f7b731"/>
+                        <circle cx="100" cy="110" r="5" fill="#4b7bec"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-question-circle"></i> ควิซท้าทาย</h3>
+                    <p>ตอบคำถาม 20 ข้อ เกี่ยวกับคำศัพท์ บทสนทนา และวัฒนธรรมมาเลย์ พร้อมคะแนนทันที</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 15 นาที</span>
+                        <span><i class="fas fa-users"></i> เดี่ยว</span>
+                        <span><i class="fas fa-signal"></i> ปานกลาง</span>
+                    </div>
+                    <a href="https://wordwall.net/th/resource/17104630/malay-vocabulary" target="_blank" rel="noopener" class="btn"><i class="fas fa-play"></i> เริ่มควิซ</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Exercises Section ================= -->
+        <h2 class="section-title" id="exercises"><i class="fas fa-pen"></i> แบบฝึกหัด</h2>
+        <div class="activities-grid">
+
+            <!-- Exercise 1: Reading -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">อ่าน</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="30" y="30" width="140" height="90" rx="6" fill="white" stroke="#0b4d3c" stroke-width="2"/>
+                        <text x="100" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b4d3c" font-family="sans-serif">Nama saya Ahmad</text>
+                        <text x="100" y="72" text-anchor="middle" font-size="10" fill="#4a4030" font-family="sans-serif">Umur saya 13 tahun</text>
+                        <text x="100" y="88" text-anchor="middle" font-size="10" fill="#4a4030" font-family="sans-serif">Saya tinggal di Pattani</text>
+                        <text x="100" y="104" text-anchor="middle" font-size="10" fill="#4a4030" font-family="sans-serif">Saya belajar di Tingkatan 1</text>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-book-reader"></i> แบบฝึกอ่านจับใจความ</h3>
+                    <p>อ่านข้อความสั้น ๆ เกี่ยวกับการแนะนำตัว แล้วตอบคำถาม 5 ข้อ ฝึกทักษะการอ่านและความเข้าใจ</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 20 นาที</span>
+                        <span><i class="fas fa-signal"></i> ปานกลาง</span>
+                    </div>
+                    <a href="lessons.html#lesson2" class="btn"><i class="fas fa-book-open"></i> ไปที่บทเรียน</a>
+                </div>
+            </div>
+
+            <!-- Exercise 2: Writing -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">เขียน</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="30" y="30" width="140" height="100" rx="5" fill="white" stroke="#0b4d3c" stroke-width="2"/>
+                        <line x1="45" y1="50" x2="155" y2="50" stroke="#c9a227" stroke-width="1.5"/>
+                        <line x1="45" y1="65" x2="155" y2="65" stroke="#c9a227" stroke-width="1.5"/>
+                        <line x1="45" y1="80" x2="155" y2="80" stroke="#c9a227" stroke-width="1.5"/>
+                        <line x1="45" y1="95" x2="155" y2="95" stroke="#c9a227" stroke-width="1.5"/>
+                        <line x1="45" y1="110" x2="155" y2="110" stroke="#c9a227" stroke-width="1.5"/>
+                        <text x="50" y="62" font-size="9" fill="#0b4d3c" font-family="Amiri, serif">اسمي فاطمة</text>
+                        <text x="50" y="77" font-size="9" fill="#0b4d3c" font-family="Amiri, serif">عمري ثلاثة عشر</text>
+                        <rect x="155" y="15" width="5" height="55" fill="#ff6b6b" transform="rotate(15 157 42)"/>
+                        <path d="M155 70 L160 70 L157 80 Z" fill="#2c2416" transform="rotate(15 157 75)"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-edit"></i> แบบฝึกเขียนแนะนำตัว</h3>
+                    <p>เขียนแนะนำตัวเองเป็นภาษามลายู 5–8 ประโยค ประกอบด้วยชื่อ อายุ ที่อยู่ และความสนใจ</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 25 นาที</span>
+                        <span><i class="fas fa-signal"></i> ปานกลาง</span>
+                    </div>
+                    <a href="lessons.html#lesson2" class="btn"><i class="fas fa-pen"></i> ดูตัวอย่าง</a>
+                </div>
+            </div>
+
+            <!-- Exercise 3: Listening -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">ฟัง</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="80" r="35" fill="#0b4d3c"/>
+                        <circle cx="100" cy="80" r="22" fill="#1a7a5e"/>
+                        <circle cx="100" cy="80" r="8" fill="#e8c547"/>
+                        <path d="M50 60 Q30 80 50 100" stroke="#c9a227" stroke-width="3" fill="none"/>
+                        <path d="M40 50 Q15 80 40 110" stroke="#c9a227" stroke-width="3" fill="none"/>
+                        <path d="M150 60 Q170 80 150 100" stroke="#c9a227" stroke-width="3" fill="none"/>
+                        <path d="M160 50 Q185 80 160 110" stroke="#c9a227" stroke-width="3" fill="none"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-headphones"></i> แบบฝึกฟังเสียง</h3>
+                    <p>ฟังเสียงคำศัพท์และประโยคภาษามลายู แล้วเลือกภาพหรือคำตอบที่ถูกต้อง จำนวน 10 ข้อ</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 15 นาที</span>
+                        <span><i class="fas fa-signal"></i> ง่าย</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=malay+listening+practice" target="_blank" rel="noopener" class="btn"><i class="fas fa-headphones"></i> ฝึกฟัง</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Conversations Section ================= -->
+        <h2 class="section-title" id="conversations"><i class="fas fa-comments"></i> บทสนทนาจำลอง</h2>
+        <div class="activities-grid">
+
+            <!-- Conversation 1 -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">สถานการณ์</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="55" r="15" fill="#f5d6b8"/>
+                        <path d="M45 55 Q45 40 60 40 Q75 40 75 55" stroke="#2c2416" stroke-width="3" fill="none"/>
+                        <path d="M46 70 L46 115 L74 115 L74 70 Z" fill="#4b7bec"/>
+                        <circle cx="140" cy="55" r="15" fill="#f5d6b8"/>
+                        <path d="M125 55 Q125 40 140 40 Q155 40 155 55 L155 66 Q155 73 140 73 Q125 73 125 66 Z" fill="#fd79a8"/>
+                        <path d="M126 70 L126 115 L154 115 L154 70 Z" fill="#20bf6b"/>
+                        <ellipse cx="60" cy="25" rx="38" ry="14" fill="#0b4d3c"/>
+                        <text x="60" y="30" text-anchor="middle" font-size="8" fill="#f5e6b8" font-weight="bold">Assalamualaikum</text>
+                        <path d="M50 35 L45 45 L55 40" fill="#0b4d3c"/>
+                        <ellipse cx="140" cy="25" rx="42" ry="14" fill="#a55eea"/>
+                        <text x="140" y="30" text-anchor="middle" font-size="7" fill="#f5e6b8" font-weight="bold">Waalaikumussalam</text>
+                        <path d="M130 35 L125 45 L135 40" fill="#a55eea"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-hand-peace"></i> บทสนทนา: การทักทาย</h3>
+                    <p>ฝึกบทสนทนาการทักทายและการตอบรับ ระหว่างอะห์หมัดและฟาติมะห์ ในสถานการณ์พบกันตอนเช้า</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 10 นาที</span>
+                        <span><i class="fas fa-users"></i> จับคู่</span>
+                    </div>
+                    <a href="lessons.html#lesson1" class="btn"><i class="fas fa-comments"></i> ฝึกสนทนา</a>
+                </div>
+            </div>
+
+            <!-- Conversation 2 -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">สถานการณ์</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="55" width="120" height="50" fill="#f5e6b8" stroke="#c9a227" stroke-width="2"/>
+                        <path d="M35 55 L45 35 L155 35 L165 55 Z" fill="#ff6b6b"/>
+                        <circle cx="60" cy="80" r="5" fill="#ff6b6b"/>
+                        <circle cx="80" cy="80" r="5" fill="#f7b731"/>
+                        <circle cx="100" cy="80" r="5" fill="#20bf6b"/>
+                        <circle cx="120" cy="80" r="5" fill="#a55eea"/>
+                        <circle cx="140" cy="80" r="5" fill="#ff6b6b"/>
+                        <circle cx="100" cy="115" r="10" fill="#f5d6b8"/>
+                        <path d="M90 115 Q90 105 100 105 Q110 105 110 115 L110 122 Q110 128 100 128 Q90 128 90 122 Z" fill="#0b4d3c"/>
+                        <circle cx="175" cy="105" r="10" fill="#f5d6b8"/>
+                        <path d="M165 105 Q165 95 175 95 Q185 95 185 105" stroke="#2c2416" stroke-width="3" fill="none"/>
+                        <path d="M167 115 L167 140 L183 140 L183 115 Z" fill="#4b7bec"/>
+                        <ellipse cx="30" cy="40" rx="25" ry="10" fill="white" stroke="#0b4d3c" stroke-width="1.5"/>
+                        <text x="30" y="43" text-anchor="middle" font-size="6" fill="#0b4d3c" font-weight="bold">Berapa?</text>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-shopping-basket"></i> บทสนทนา: ซื้อของในตลาด</h3>
+                    <p>ฝึกบทสนทนาการซื้อขาย ถามราคา ต่อรอง และบอกจำนวนเงิน ระหว่างลูกค้ากับแม่ค้า</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 15 นาที</span>
+                        <span><i class="fas fa-users"></i> จับคู่</span>
+                    </div>
+                    <a href="lessons.html#lesson5" class="btn"><i class="fas fa-comments"></i> ฝึกสนทนา</a>
+                </div>
+            </div>
+
+            <!-- Conversation 3 -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">สถานการณ์</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="50" width="120" height="80" fill="#f5e6b8" stroke="#0b4d3c" stroke-width="2"/>
+                        <path d="M35 50 L100 20 L165 50 Z" fill="#1a7a5e"/>
+                        <rect x="55" y="70" width="15" height="20" fill="#4b7bec"/>
+                        <rect x="80" y="70" width="15" height="20" fill="#4b7bec"/>
+                        <rect x="105" y="70" width="15" height="20" fill="#4b7bec"/>
+                        <rect x="130" y="70" width="15" height="20" fill="#4b7bec"/>
+                        <rect x="92" y="105" width="16" height="25" fill="#8b6b3f"/>
+                        <circle cx="30" cy="115" r="10" fill="#f5d6b8"/>
+                        <path d="M20 115 Q20 105 30 105 Q40 105 40 115 L40 122 Q40 128 30 128 Q20 128 20 122 Z" fill="#a55eea"/>
+                        <circle cx="170" cy="115" r="10" fill="#f5d6b8"/>
+                        <path d="M160 115 Q160 105 170 105 Q180 105 180 115" stroke="#2c2416" stroke-width="3" fill="none"/>
+                        <path d="M162 125 L162 145 L178 145 L178 125 Z" fill="#4b7bec"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-school"></i> บทสนทนา: ที่โรงเรียน</h3>
+                    <p>ฝึกบทสนทนาการถาม–ตอบเกี่ยวกับโรงเรียน ห้องเรียน ครู และวิชาที่ชอบ</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 12 นาที</span>
+                        <span><i class="fas fa-users"></i> กลุ่ม 3 คน</span>
+                    </div>
+                    <a href="lessons.html#lesson4" class="btn"><i class="fas fa-comments"></i> ฝึกสนทนา</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Projects Section ================= -->
+        <h2 class="section-title" id="projects"><i class="fas fa-lightbulb"></i> โครงงานและกิจกรรมสร้างสรรค์</h2>
+        <div class="activities-grid">
+
+            <!-- Project 1 -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">โครงงาน</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="40" width="120" height="80" rx="4" fill="white" stroke="#0b4d3c" stroke-width="2"/>
+                        <rect x="50" y="50" width="40" height="30" fill="#ff6b6b"/>
+                        <rect x="100" y="50" width="50" height="10" fill="#c9a227"/>
+                        <rect x="100" y="65" width="40" height="6" fill="#ccc"/>
+                        <rect x="100" y="76" width="45" height="6" fill="#ccc"/>
+                        <rect x="50" y="88" width="100" height="6" fill="#ccc"/>
+                        <rect x="50" y="100" width="80" height="6" fill="#ccc"/>
+                        <path d="M155 125 Q155 115 165 115 Q175 115 175 125 Q175 115 185 115 Q195 115 195 125 Q195 135 175 145 Q155 135 155 125 Z" fill="#ff6b6b"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-id-card"></i> โครงงาน: บัตรแนะนำตัว</h3>
+                    <p>สร้างบัตรแนะนำตัว (Identity Card) เป็นภาษามลายู พร้อมวาดภาพประกอบตนเอง และนำเสนอหน้าชั้นเรียน</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 1 สัปดาห์</span>
+                        <span><i class="fas fa-users"></i> เดี่ยว</span>
+                        <span><i class="fas fa-signal"></i> สร้างสรรค์</span>
+                    </div>
+                    <a href="lessons.html#lesson2" class="btn"><i class="fas fa-lightbulb"></i> ดูแนวทาง</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">โครงงาน</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="30" width="120" height="100" rx="4" fill="#f5e6b8" stroke="#c9a227" stroke-width="2"/>
+                        <rect x="40" y="30" width="120" height="20" fill="#0b4d3c"/>
+                        <text x="100" y="45" text-anchor="middle" font-size="10" fill="#f5e6b8" font-weight="bold" font-family="sans-serif">KELUARGA SAYA</text>
+                        <circle cx="65" cy="80" r="12" fill="#f5d6b8"/>
+                        <path d="M53 80 Q53 68 65 68 Q77 68 77 80" stroke="#2c2416" stroke-width="3" fill="none"/>
+                        <path d="M55 90 L55 115 L75 115 L75 90 Z" fill="#4b7bec"/>
+                        <circle cx="100" cy="80" r="12" fill="#f5d6b8"/>
+                        <path d="M88 80 Q88 68 100 68 Q112 68 112 80 L112 90 Q112 96 100 96 Q88 96 88 90 Z" fill="#a55eea"/>
+                        <path d="M89 92 L89 115 L111 115 L111 92 Z" fill="#7d3cc7"/>
+                        <circle cx="135" cy="80" r="12" fill="#f5d6b8"/>
+                        <path d="M123 80 Q123 68 135 68 Q147 68 147 80" stroke="#2c2416" stroke-width="3" fill="none"/>
+                        <path d="M125 92 L125 115 L145 115 L145 92 Z" fill="#20bf6b"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-users"></i> โครงงาน: แผนผังครอบครัว</h3>
+                    <p>สร้างแผนผังครอบครัว (Family Tree) พร้อมคำศัพท์ภาษามลายูของสมาชิกแต่ละคน และนำเสนอเป็นภาษามลายู</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 1 สัปดาห์</span>
+                        <span><i class="fas fa-users"></i> เดี่ยว/กลุ่ม</span>
+                        <span><i class="fas fa-signal"></i> สร้างสรรค์</span>
+                    </div>
+                    <a href="lessons.html#lesson3" class="btn"><i class="fas fa-lightbulb"></i> ดูแนวทาง</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">โครงงาน</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="30" y="40" width="140" height="80" rx="4" fill="#f5e6b8" stroke="#c9a227" stroke-width="2"/>
+                        <text x="100" y="60" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b4d3c" font-family="sans-serif">MAKANAN MELAYU</text>
+                        <circle cx="60" cy="90" r="12" fill="#ff6b6b"/>
+                        <circle cx="60" cy="90" r="8" fill="#f7b731"/>
+                        <circle cx="100" cy="90" r="12" fill="#20bf6b"/>
+                        <circle cx="100" cy="90" r="8" fill="#0b4d3c"/>
+                        <circle cx="140" cy="90" r="12" fill="#a55eea"/>
+                        <circle cx="140" cy="90" r="8" fill="#fd79a8"/>
+                        <rect x="40" y="108" width="120" height="6" fill="#c9a227"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-utensils"></i> โครงงาน: อาหารมาเลย์</h3>
+                    <p>ค้นคว้าอาหารมาเลย์ 3 ชนิด เขียนชื่อเป็นภาษามลายู พร้อมภาพประกอบและนำเสนอหน้าชั้นเรียน</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-clock"></i> 2 สัปดาห์</span>
+                        <span><i class="fas fa-users"></i> กลุ่ม 3 คน</span>
+                        <span><i class="fas fa-signal"></i> สร้างสรรค์</span>
+                    </div>
+                    <a href="vocab.html#vocab-food" class="btn"><i class="fas fa-lightbulb"></i> ดูคำศัพท์</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Resources Section ================= -->
+        <h2 class="section-title" id="resources"><i class="fas fa-link"></i> แหล่งเรียนรู้ออนไลน์</h2>
+        <div class="activities-grid">
+
+            <!-- Resource 1 -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">ออนไลน์</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="75" r="45" fill="#4b7bec"/>
+                        <path d="M55 75 Q100 40 145 75 Q100 110 55 75 Z" fill="#20bf6b" opacity="0.6"/>
+                        <ellipse cx="100" cy="75" rx="45" ry="18" fill="none" stroke="#c9a227" stroke-width="2"/>
+                        <ellipse cx="100" cy="75" rx="18" ry="45" fill="none" stroke="#c9a227" stroke-width="2"/>
+                        <text x="100" y="80" text-anchor="middle" font-size="11" fill="white" font-weight="bold" font-family="sans-serif">WWW</text>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-globe"></i> Malay Language.org</h3>
+                    <p>เว็บไซต์เรียนภาษามลายูออนไลน์ฟรี มีบทเรียน คำศัพท์ และแบบฝึกหัดครบทุกทักษะ</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-language"></i> ภาษาอังกฤษ</span>
+                        <span><i class="fas fa-gift"></i> ฟรี</span>
+                    </div>
+                    <a href="https://www.malaylanguage.org/" target="_blank" rel="noopener" class="btn"><i class="fas fa-external-link-alt"></i> เยี่ยมชม</a>
+                </div>
+            </div>
+
+            <!-- Resource 2 -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">วิดีโอ</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="30" y="35" width="140" height="85" rx="8" fill="#0b4d3c" stroke="#c9a227" stroke-width="3"/>
+                        <circle cx="100" cy="77" r="22" fill="#ff6b6b"/>
+                        <path d="M93 67 L113 77 L93 87 Z" fill="white"/>
+                        <rect x="30" y="120" width="140" height="8" fill="#c9a227"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fab fa-youtube"></i> YouTube: เรียนภาษามลายู</h3>
+                    <p>ช่องวิดีโอสอนภาษามลายูสำหรับผู้เริ่มต้น เรียนรู้การออกเสียง คำศัพท์ และบทสนทนา</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-video"></i> วิดีโอ</span>
+                        <span><i class="fas fa-gift"></i> ฟรี</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=learn+malay+language" target="_blank" rel="noopener" class="btn"><i class="fas fa-play"></i> ดูวิดีโอ</a>
+                </div>
+            </div>
+
+            <!-- Resource 3 -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">พจนานุกรม</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="30" width="120" height="100" rx="4" fill="#f5e6b8" stroke="#0b4d3c" stroke-width="2"/>
+                        <rect x="40" y="30" width="120" height="20" fill="#0b4d3c"/>
+                        <text x="100" y="45" text-anchor="middle" font-size="10" fill="#f5e6b8" font-weight="bold" font-family="sans-serif">KAMUS MELAYU</text>
+                        <line x1="55" y1="65" x2="145" y2="65" stroke="#c9a227" stroke-width="1.5"/>
+                        <line x1="55" y1="78" x2="145" y2="78" stroke="#c9a227" stroke-width="1.5"/>
+                        <line x1="55" y1="91" x2="145" y2="91" stroke="#c9a227" stroke-width="1.5"/>
+                        <line x1="55" y1="104" x2="145" y2="104" stroke="#c9a227" stroke-width="1.5"/>
+                        <line x1="55" y1="117" x2="145" y2="117" stroke="#c9a227" stroke-width="1.5"/>
+                        <text x="60" y="62" font-size="7" fill="#0b4d3c" font-family="sans-serif">Buku = หนังสือ</text>
+                        <text x="60" y="75" font-size="7" fill="#0b4d3c" font-family="sans-serif">Guru = ครู</text>
+                        <text x="60" y="88" font-size="7" fill="#0b4d3c" font-family="sans-serif">Sekolah = โรงเรียน</text>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-book"></i> พจนานุกรมออนไลน์</h3>
+                    <p>ค้นหาคำศัพท์ภาษามลายู–ไทย–อังกฤษ พร้อมคำอ่านและตัวอย่างประโยค</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-search"></i> ค้นหา</span>
+                        <span><i class="fas fa-gift"></i> ฟรี</span>
+                    </div>
+                    <a href="https://www.lexilogos.com/english/malay_dictionary.htm" target="_blank" rel="noopener" class="btn"><i class="fas fa-search"></i> ค้นหา</a>
+                </div>
+            </div>
+
+            <!-- Resource 4 -->
+            <div class="activity-card">
+                <div class="activity-illustration">
+                    <span class="activity-badge">วัฒนธรรม</span>
+                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="55" y="55" width="90" height="70" fill="#0b4d3c"/>
+                        <path d="M55 55 Q55 25 100 25 Q145 25 145 55 Z" fill="#c9a227"/>
+                        <rect x="40" y="50" width="20" height="75" fill="#0b4d3c"/>
+                        <path d="M35 50 Q50 20 65 50 Z" fill="#c9a227"/>
+                        <rect x="140" y="50" width="20" height="75" fill="#0b4d3c"/>
+                        <path d="M135 50 Q150 20 165 50 Z" fill="#c9a227"/>
+                        <rect x="90" y="90" width="20" height="35" fill="#8b6b3f"/>
+                        <circle cx="100" cy="20" r="4" fill="#c9a227"/>
+                    </svg>
+                </div>
+                <div class="activity-body">
+                    <h3><i class="fas fa-globe-asia"></i> วัฒนธรรมมาเลเซีย</h3>
+                    <p>เรียนรู้วัฒนธรรม ประเพณี และวิถีชีวิตของชาวมาเลย์ผ่านสารานุกรมออนไลน์</p>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-book-reader"></i> บทความ</span>
+                        <span><i class="fas fa-language"></i> ภาษาไทย</span>
+                    </div>
+                    <a href="https://th.wikipedia.org/wiki/วัฒนธรรมมาเลเซีย" target="_blank" rel="noopener" class="btn"><i class="fas fa-external-link-alt"></i> อ่านเพิ่ม</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info panel -->
+        <div class="info-panel">
+            <h3><i class="fas fa-clipboard-check"></i> เกณฑ์การประเมินกิจกรรม</h3>
+            <ul>
+                <li>ความถูกต้องของเนื้อหา (40%)</li>
+                <li>ความคิดสร้างสรรค์ (20%)</li>
+                <li>การออกเสียงและความคล่องแคล่ว (20%)</li>
+                <li>การมีส่วนร่วมและความตั้งใจ (20%)</li>
+            </ul>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-box">
+            <i class="fas fa-quote-left"></i>
+            <p>“การเรียนรู้ภาษาที่สอง คือการเปิดประตูสู่อีกโลกหนึ่ง”</p>
+            <div class="quote-source">— บทอาหรับ: من تعلم لغة قوم أمن مكرهم —</div>
+        </div>
+
+        <!-- Bottom navigation -->
+        <div style="text-align:center; margin-top: 2rem;">
+            <a href="index.html" class="back-btn" style="font-size:1rem; padding:0.7rem 2rem;">
+                <i class="fas fa-home"></i> กลับหน้าหลัก
+            </a>
+        </div>
+    </div>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="กลับขึ้นด้านบน">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <p><i class="fas fa-mosque"></i> สื่อการเรียนรู้ภาษามลายู ชั้นมัธยมศึกษาปีที่ 1</p>
+        <div class="footer-links">
+            <a href="index.html"><i class="fas fa-home"></i> หน้าหลัก</a>
+            <a href="lessons.html"><i class="fas fa-book-open"></i> บทเรียน</a>
+            <a href="vocab.html"><i class="fas fa-book"></i> คำศัพท์</a>
+            <a href="objectives.html"><i class="fas fa-bullseye"></i> จุดประสงค์</a>
+            <a href="activities.html"><i class="fas fa-gamepad"></i> กิจกรรม</a>
+        </div>
+        <div class="footer-teacher">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>ผู้สอน: <strong>Cikgu Nureeda Luebaesa</strong></span>
+        </div>
+        <p style="margin-top: 1rem; opacity: 0.7; font-size: 0.8rem;">
+            <i class="fas fa-heart"></i> พัฒนาเพื่อการเรียนรู้อย่างมีความสุข | กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ
+        </p>
+    </footer>
+
+    <script>
+        // Back to top button visibility
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 400) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+</html>

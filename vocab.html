@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำศัพท์ภาษามลายู ม.1 | สื่อการเรียนรู้</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --islamic-green: #0b4d3c;
+            --islamic-green-dark: #073328;
+            --islamic-green-light: #1a7a5e;
+            --islamic-gold: #c9a227;
+            --islamic-gold-light: #e8c547;
+            --islamic-gold-pale: #f5e6b8;
+            --islamic-cream: #fdfaf2;
+            --islamic-cream-dark: #f5efdc;
+            --islamic-teal: #1e7a6e;
+            --islamic-text: #2c2416;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--islamic-cream);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(201, 162, 39, 0.06) 0%, transparent 20%),
+                radial-gradient(circle at 75% 75%, rgba(11, 77, 60, 0.06) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M20 20 L60 20 L60 60 L20 60 Z'/%3E%3Ccircle cx='40' cy='40' r='15'/%3E%3C/g%3E%3C/svg%3E");
+            color: var(--islamic-text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .islamic-border-top {
+            height: 8px;
+            background: repeating-linear-gradient(90deg, var(--islamic-gold) 0px, var(--islamic-gold) 15px, var(--islamic-green) 15px, var(--islamic-green) 30px);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--islamic-green-dark) 0%, var(--islamic-green) 50%, var(--islamic-green-light) 100%);
+            color: white;
+            padding: 1.8rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 8px 25px rgba(7, 51, 40, 0.35);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--islamic-gold);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.15' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        header > * { position: relative; z-index: 1; }
+
+        header h1 {
+            font-family: 'Amiri', 'Kanit', serif;
+            font-size: 2rem;
+            color: var(--islamic-gold-pale);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        header h1 i { color: var(--islamic-gold-light); margin-right: 10px; }
+
+        header p {
+            font-size: 1rem;
+            color: var(--islamic-cream);
+            opacity: 0.95;
+            margin-top: 0.3rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+            padding: 0.55rem 1.4rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 12px rgba(201, 162, 39, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .back-btn:hover { transform: translateY(-2px); }
+
+        /* Navigation */
+        nav {
+            background: var(--islamic-cream-dark);
+            box-shadow: 0 4px 12px rgba(7, 51, 40, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--islamic-gold);
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        nav ul li a {
+            display: inline-block;
+            padding: 0.9rem 1.1rem;
+            color: var(--islamic-green-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.25s;
+            border-bottom: 3px solid transparent;
+            border-radius: 8px 8px 0 0;
+        }
+
+        nav ul li a:hover {
+            background: rgba(201, 162, 39, 0.15);
+            border-bottom-color: var(--islamic-gold);
+            color: var(--islamic-green);
+        }
+
+        nav ul li a i { margin-right: 5px; color: var(--islamic-gold); }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--islamic-gold);
+            margin: 0.5rem 0 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* Search Box */
+        .search-section {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(11, 77, 60, 0.08);
+            border: 2px solid var(--islamic-gold-pale);
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box .input-wrap {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box .input-wrap i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--islamic-gold);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.8rem;
+            border: 2px solid var(--islamic-gold-pale);
+            border-radius: 40px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.95rem;
+            background: var(--islamic-cream);
+            color: var(--islamic-text);
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--islamic-gold);
+            background: white;
+        }
+
+        .search-box .count-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--islamic-green);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            background: var(--islamic-gold-pale);
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+
+        .search-box .count-info i { color: var(--islamic-green-dark); }
+
+        /* Quick filters */
+        .quick-filters {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .quick-filters .label {
+            font-size: 0.85rem;
+            color: var(--islamic-green);
+            font-weight: 500;
+            margin-right: 4px;
+        }
+
+        .quick-filters button {
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            border: 2px solid var(--islamic-gold-pale);
+            background: white;
+            color: var(--islamic-green-dark);
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-filters button:hover {
+            border-color: var(--islamic-gold);
+            background: var(--islamic-gold-pale);
+        }
+
+        .quick-filters button.active {
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            border-color: var(--islamic-gold);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--islamic-green-dark);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 6px solid var(--islamic-gold);
+            padding-left: 18px;
+        }
+
+        .section-title i { color: var(--islamic-gold); font-size: 1.4rem; }
+
+        /* Vocab box */
+        .vocab-box {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px rgba(11, 77, 60, 0.08);
+            border: 2px solid var(--islamic-gold-pale);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            scroll-margin-top: 80px;
+        }
+
+        .vocab-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--islamic-green), var(--islamic-gold), var(--islamic-teal), var(--islamic-gold), var(--islamic-green));
+        }
+
+        .vocab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .vocab-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--islamic-green-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vocab-header h2 .cat-num {
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            border: 2px solid var(--islamic-gold);
+        }
+
+        .vocab-header h2 i { color: var(--islamic-gold); }
+
+        .vocab-header .audio-btn {
+            padding: 0.4rem 1.1rem;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            font-weight: 500;
+            color: var(--islamic-green-dark);
+            background: linear-gradient(135deg, var(--islamic-gold-pale), #fff);
+            border: 2px solid var(--islamic-gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .vocab-header .audio-btn:hover {
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            transform: translateY(-2px);
+        }
+
+        /* Vocab table */
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        .vocab-table th {
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            padding: 0.8rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .vocab-table th:first-child { border-radius: 12px 0 0 0; }
+        .vocab-table th:last-child { border-radius: 0 12px 0 0; }
+
+        .vocab-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--islamic-gold-pale);
+            font-size: 0.95rem;
+        }
+
+        .vocab-table tr:last-child td { border-bottom: none; }
+
+        .vocab-table .malay {
+            font-weight: 600;
+            color: var(--islamic-green-dark);
+        }
+
+        .vocab-table .thai { color: #4a4030; }
+        .vocab-table .read { color: var(--islamic-teal); font-style: italic; font-size: 0.88rem; }
+
+        .vocab-table tr:hover { background: rgba(201, 162, 39, 0.08); }
+
+        .vocab-table .speak-btn {
+            background: var(--islamic-gold-pale);
+            border: 1px solid var(--islamic-gold);
+            color: var(--islamic-green-dark);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vocab-table .speak-btn:hover {
+            background: var(--islamic-gold);
+            color: white;
+        }
+
+        /* Example box */
+        .example-box {
+            background: var(--islamic-cream-dark);
+            border-left: 5px solid var(--islamic-gold);
+            padding: 0.9rem 1.3rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            font-size: 0.92rem;
+            border-right: 2px solid var(--islamic-gold-pale);
+            border-top: 2px solid var(--islamic-gold-pale);
+            border-bottom: 2px solid var(--islamic-gold-pale);
+        }
+
+        .example-box strong { color: var(--islamic-green-dark); }
+        .example-box .malay-sentence { font-weight: 600; color: var(--islamic-green); }
+        .example-box .read { color: var(--islamic-teal); font-style: italic; font-size: 0.85rem; }
+
+        /* No results */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 3rem 1rem;
+            background: white;
+            border-radius: 20px;
+            border: 2px dashed var(--islamic-gold);
+            color: var(--islamic-green);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: var(--islamic-gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .no-results p { font-size: 1rem; }
+
+        /* Divider */
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 2rem 0;
+            color: var(--islamic-gold);
+            font-size: 1.1rem;
+        }
+
+        .divider-ornament::before,
+        .divider-ornament::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--islamic-gold), transparent);
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            border: 2px solid var(--islamic-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(11, 77, 60, 0.3);
+            transition: all 0.25s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(135deg, var(--islamic-green-dark) 0%, #0a2e23 100%);
+            color: var(--islamic-cream);
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--islamic-gold);
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        footer > * { position: relative; z-index: 1; }
+        footer i { color: var(--islamic-gold); margin: 0 4px; }
+
+        .footer-teacher {
+            margin-top: 1rem;
+            padding: 0.6rem 1.4rem;
+            border: 2px solid var(--islamic-gold);
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--islamic-gold-pale);
+            font-size: 0.9rem;
+            background: rgba(201, 162, 39, 0.1);
+        }
+
+        .footer-teacher strong { color: #fff; }
+
+        .footer-links {
+            margin-top: 0.6rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--islamic-cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--islamic-gold-light); }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .vocab-box { padding: 1.2rem; }
+            .vocab-table th, .vocab-table td { padding: 0.55rem 0.6rem; font-size: 0.82rem; }
+            .vocab-table .read { font-size: 0.78rem; }
+            nav ul li a { padding: 0.7rem 0.8rem; font-size: 0.8rem; }
+            .bismillah { font-size: 1.3rem; }
+            .section-title { font-size: 1.3rem; }
+            .vocab-header h2 { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="islamic-border-top"></div>
+
+    <!-- Header -->
+    <header>
+        <h1><i class="fas fa-spell-check"></i> คลังคำศัพท์ภาษามลายู</h1>
+        <p>รายวิชาภาษามลายู | ชั้นมัธยมศึกษาปีที่ 1 | Cikgu Nureeda Luebaesa</p>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> กลับหน้าหลัก</a>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#vocab-numbers"><i class="fas fa-sort-numeric-up"></i> ตัวเลข</a></li>
+            <li><a href="#vocab-family"><i class="fas fa-users"></i> ครอบครัว</a></li>
+            <li><a href="#vocab-school"><i class="fas fa-school"></i> โรงเรียน</a></li>
+            <li><a href="#vocab-greeting"><i class="fas fa-hand-peace"></i> ทักทาย</a></li>
+            <li><a href="#vocab-time"><i class="fas fa-clock"></i> เวลาและวัน</a></li>
+            <li><a href="#vocab-color"><i class="fas fa-palette"></i> สี</a></li>
+            <li><a href="#vocab-food"><i class="fas fa-utensils"></i> อาหาร</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <div class="input-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ค้นหาคำศัพท์ (ภาษามลายู / ภาษาไทย / คำอ่าน)..." oninput="filterVocab()">
+                </div>
+                <div class="count-info">
+                    <i class="fas fa-book"></i>
+                    <span id="resultCount">ทั้งหมด 80 คำ</span>
+                </div>
+            </div>
+            <div class="quick-filters">
+                <span class="label"><i class="fas fa-filter"></i> ตัวกรอง:</span>
+                <button class="active" onclick="filterCategory('all', this)">ทั้งหมด</button>
+                <button onclick="filterCategory('numbers', this)">ตัวเลข</button>
+                <button onclick="filterCategory('family', this)">ครอบครัว</button>
+                <button onclick="filterCategory('school', this)">โรงเรียน</button>
+                <button onclick="filterCategory('greeting', this)">ทักทาย</button>
+                <button onclick="filterCategory('time', this)">เวลาและวัน</button>
+                <button onclick="filterCategory('color', this)">สี</button>
+                <button onclick="filterCategory('food', this)">อาหาร</button>
+            </div>
+        </div>
+
+        <!-- No results message -->
+        <div class="no-results" id="noResults">
+            <i class="fas fa-search-minus"></i>
+            <p>ไม่พบคำศัพท์ที่ค้นหา กรุณาลองคำอื่น</p>
+        </div>
+
+        <!-- ================= Category 1: Numbers ================= -->
+        <div class="vocab-box" id="vocab-numbers" data-category="numbers">
+            <div class="vocab-header">
+                <h2><span class="cat-num">1</span> <i class="fas fa-sort-numeric-up"></i> ตัวเลข (Nombor)</h2>
+                <a href="https://www.youtube.com/results?search_query=malay+numbers" target="_blank" rel="noopener" class="audio-btn">
+                    <i class="fas fa-volume-up"></i> ฝึกออกเสียง
+                </a>
+            </div>
+            <table class="vocab-table">
+                <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th><th></th></tr></thead>
+                <tbody>
+                    <tr><td class="malay">Satu</td><td class="thai">หนึ่ง (1)</td><td class="read">ซาตู</td><td><button class="speak-btn" onclick="speak('Satu')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Dua</td><td class="thai">สอง (2)</td><td class="read">ดัว</td><td><button class="speak-btn" onclick="speak('Dua')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Tiga</td><td class="thai">สาม (3)</td><td class="read">ติกะ</td><td><button class="speak-btn" onclick="speak('Tiga')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Empat</td><td class="thai">สี่ (4)</td><td class="read">เอิมปัต</td><td><button class="speak-btn" onclick="speak('Empat')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Lima</td><td class="thai">ห้า (5)</td><td class="read">ลีมา</td><td><button class="speak-btn" onclick="speak('Lima')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Enam</td><td class="thai">หก (6)</td><td class="read">เออนัม</td><td><button class="speak-btn" onclick="speak('Enam')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Tujuh</td><td class="thai">เจ็ด (7)</td><td class="read">ตูญุฮ์</td><td><button class="speak-btn" onclick="speak('Tujuh')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Lapan</td><td class="thai">แปด (8)</td><td class="read">ลาปัน</td><td><button class="speak-btn" onclick="speak('Lapan')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Sembilan</td><td class="thai">เก้า (9)</td><td class="read">เซิมบีลัน</td><td><button class="speak-btn" onclick="speak('Sembilan')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Sepuluh</td><td class="thai">สิบ (10)</td><td class="read">เซอปูลุฮ์</td><td><button class="speak-btn" onclick="speak('Sepuluh')"><i class="fas fa-volume-up"></i></button></td></tr>
+                </tbody>
+            </table>
+            <div class="example-box">
+                <strong>ตัวอย่างประโยค:</strong> <span class="malay-sentence">Saya ada dua buah buku.</span> <span class="read">(ซายา อาดา ดัว บูวะฮ์ บูคู)</span> — ฉันมีหนังสือสองเล่ม
+            </div>
+        </div>
+
+        <!-- ================= Category 2: Family ================= -->
+        <div class="vocab-box" id="vocab-family" data-category="family">
+            <div class="vocab-header">
+                <h2><span class="cat-num">2</span> <i class="fas fa-users"></i> สมาชิกในครอบครัว (Keluarga)</h2>
+                <a href="https://www.youtube.com/results?search_query=malay+family+vocabulary" target="_blank" rel="noopener" class="audio-btn">
+                    <i class="fas fa-volume-up"></i> ฝึกออกเสียง
+                </a>
+            </div>
+            <table class="vocab-table">
+                <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th><th></th></tr></thead>
+                <tbody>
+                    <tr><td class="malay">Ayah / Bapa</td><td class="thai">พ่อ</td><td class="read">อายะฮ์ / บาปา</td><td><button class="speak-btn" onclick="speak('Ayah')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Ibu / Emak</td><td class="thai">แม่</td><td class="read">อีบู / เออมัก</td><td><button class="speak-btn" onclick="speak('Ibu')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Abang</td><td class="thai">พี่ชาย</td><td class="read">อาบัง</td><td><button class="speak-btn" onclick="speak('Abang')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Kakak</td><td class="thai">พี่สาว</td><td class="read">กากัก</td><td><button class="speak-btn" onclick="speak('Kakak')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Adik</td><td class="thai">น้อง</td><td class="read">อาดิก</td><td><button class="speak-btn" onclick="speak('Adik')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Datuk</td><td class="thai">ปู่ / ตา</td><td class="read">ดาตุก</td><td><button class="speak-btn" onclick="speak('Datuk')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Nenek</td><td class="thai">ย่า / ยาย</td><td class="read">เนเนก</td><td><button class="speak-btn" onclick="speak('Nenek')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Anak</td><td class="thai">ลูก / บุตร</td><td class="read">อานัก</td><td><button class="speak-btn" onclick="speak('Anak')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Keluarga</td><td class="thai">ครอบครัว</td><td class="read">เกอลูอาร์กา</td><td><button class="speak-btn" onclick="speak('Keluarga')"><i class="fas fa-volume-up"></i></button></td></tr>
+                </tbody>
+            </table>
+            <div class="example-box">
+                <strong>ตัวอย่างประโยค:</strong> <span class="malay-sentence">Keluarga saya ada empat orang.</span> <span class="read">(เกอลูอาร์กา ซายา อาดา เอิมปัต โอรัง)</span> — ครอบครัวของฉันมีสี่คน
+            </div>
+        </div>
+
+        <!-- ================= Category 3: School ================= -->
+        <div class="vocab-box" id="vocab-school" data-category="school">
+            <div class="vocab-header">
+                <h2><span class="cat-num">3</span> <i class="fas fa-school"></i> โรงเรียน (Sekolah)</h2>
+                <a href="https://www.youtube.com/results?search_query=malay+school+vocabulary" target="_blank" rel="noopener" class="audio-btn">
+                    <i class="fas fa-volume-up"></i> ฝึกออกเสียง
+                </a>
+            </div>
+            <table class="vocab-table">
+                <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th><th></th></tr></thead>
+                <tbody>
+                    <tr><td class="malay">Buku</td><td class="thai">หนังสือ</td><td class="read">บูคู</td><td><button class="speak-btn" onclick="speak('Buku')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Pensel</td><td class="thai">ดินสอ</td><td class="read">เปนเซล</td><td><button class="speak-btn" onclick="speak('Pensel')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Pen</td><td class="thai">ปากกา</td><td class="read">เปน</td><td><button class="speak-btn" onclick="speak('Pen')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Meja</td><td class="thai">โต๊ะ</td><td class="read">เมจา</td><td><button class="speak-btn" onclick="speak('Meja')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Kerusi</td><td class="thai">เก้าอี้</td><td class="read">เกอรูซี</td><td><button class="speak-btn" onclick="speak('Kerusi')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Guru</td><td class="thai">ครู</td><td class="read">กูรู</td><td><button class="speak-btn" onclick="speak('Guru')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Murid</td><td class="thai">นักเรียน</td><td class="read">มูริด</td><td><button class="speak-btn" onclick="speak('Murid')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Kelas</td><td class="thai">ห้องเรียน</td><td class="read">เกอลัส</td><td><button class="speak-btn" onclick="speak('Kelas')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Papan hitam</td><td class="thai">กระดานดำ</td><td class="read">ปาปัน ฮีตัม</td><td><button class="speak-btn" onclick="speak('Papan hitam')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Beg</td><td class="thai">กระเป๋า</td><td class="read">เบก</td><td><button class="speak-btn" onclick="speak('Beg')"><i class="fas fa-volume-up"></i></button></td></tr>
+                </tbody>
+            </table>
+            <div class="example-box">
+                <strong>ตัวอย่างประโยค:</strong> <span class="malay-sentence">Ini buku saya.</span> <span class="read">(อินี บูคู ซายา)</span> — นี่คือหนังสือของฉัน
+            </div>
+        </div>
+
+        <!-- ================= Category 4: Greeting ================= -->
+        <div class="vocab-box" id="vocab-greeting" data-category="greeting">
+            <div class="vocab-header">
+                <h2><span class="cat-num">4</span> <i class="fas fa-hand-peace"></i> การทักทายและมารยาท (Salam)</h2>
+                <a href="https://www.youtube.com/results?search_query=malay+greetings" target="_blank" rel="noopener" class="audio-btn">
+                    <i class="fas fa-volume-up"></i> ฝึกออกเสียง
+                </a>
+            </div>
+            <table class="vocab-table">
+                <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th><th></th></tr></thead>
+                <tbody>
+                    <tr><td class="malay">Assalamualaikum</td><td class="thai">สันติสุขจงมีแด่ท่าน</td><td class="read">อัสสลามุอะลัยกุม</td><td><button class="speak-btn" onclick="speak('Assalamualaikum')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Waalaikumussalam</td><td class="thai">สันติสุขจงมีแด่ท่านเช่นกัน</td><td class="read">วะอะลัยกุมุสสลาม</td><td><button class="speak-btn" onclick="speak('Waalaikumussalam')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Selamat pagi</td><td class="thai">สวัสดีตอนเช้า</td><td class="read">เซอลามัต ปากี</td><td><button class="speak-btn" onclick="speak('Selamat pagi')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Selamat tengah hari</td><td class="thai">สวัสดีตอนกลางวัน</td><td class="read">เซอลามัต เตองะฮ์ ฮารี</td><td><button class="speak-btn" onclick="speak('Selamat tengah hari')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Selamat petang</td><td class="thai">สวัสดีตอนบ่าย</td><td class="read">เซอลามัต เปอตัง</td><td><button class="speak-btn" onclick="speak('Selamat petang')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Selamat malam</td><td class="thai">สวัสดีตอนกลางคืน</td><td class="read">เซอลามัต มาลัม</td><td><button class="speak-btn" onclick="speak('Selamat malam')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Terima kasih</td><td class="thai">ขอบคุณ</td><td class="read">เตอรีมา กาซิฮ์</td><td><button class="speak-btn" onclick="speak('Terima kasih')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Sama-sama</td><td class="thai">ไม่เป็นไร / ด้วยกัน</td><td class="read">ซามา-ซามา</td><td><button class="speak-btn" onclick="speak('Sama-sama')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Maaf</td><td class="thai">ขอโทษ</td><td class="read">มาอัฟ</td><td><button class="speak-btn" onclick="speak('Maaf')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Apa khabar?</td><td class="thai">สบายดีไหม</td><td class="read">อาปา คาบาร์</td><td><button class="speak-btn" onclick="speak('Apa khabar')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Khabar baik</td><td class="thai">สบายดี</td><td class="read">คาบาร์ บาอิก</td><td><button class="speak-btn" onclick="speak('Khabar baik')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Sila</td><td class="thai">เชิญ / กรุณา</td><td class="read">ซีลา</td><td><button class="speak-btn" onclick="speak('Sila')"><i class="fas fa-volume-up"></i></button></td></tr>
+                </tbody>
+            </table>
+            <div class="example-box">
+                <strong>ตัวอย่างบทสนทนา:</strong><br>
+                A: <span class="malay-sentence">Assalamualaikum, apa khabar?</span> <span class="read">(อัสสลามุอะลัยกุม อาปา คาบาร์)</span><br>
+                B: <span class="malay-sentence">Waalaikumussalam, khabar baik, terima kasih.</span> <span class="read">(วะอะลัยกุมุสสลาม คาบาร์ บาอิก เตอรีมา กาซิฮ์)</span>
+            </div>
+        </div>
+
+        <!-- ================= Category 5: Time & Days ================= -->
+        <div class="vocab-box" id="vocab-time" data-category="time">
+            <div class="vocab-header">
+                <h2><span class="cat-num">5</span> <i class="fas fa-clock"></i> เวลาและวัน (Masa dan Hari)</h2>
+                <a href="https://www.youtube.com/results?search_query=malay+days+of+week" target="_blank" rel="noopener" class="audio-btn">
+                    <i class="fas fa-volume-up"></i> ฝึกออกเสียง
+                </a>
+            </div>
+            <table class="vocab-table">
+                <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th><th></th></tr></thead>
+                <tbody>
+                    <tr><td class="malay">Hari ini</td><td class="thai">วันนี้</td><td class="read">ฮารี อินี</td><td><button class="speak-btn" onclick="speak('Hari ini')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Esok</td><td class="thai">พรุ่งนี้</td><td class="read">เอโซก</td><td><button class="speak-btn" onclick="speak('Esok')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Semalam</td><td class="thai">เมื่อวาน</td><td class="read">เซอมาลัม</td><td><button class="speak-btn" onclick="speak('Semalam')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Isnin</td><td class="thai">วันจันทร์</td><td class="read">อิศนิน</td><td><button class="speak-btn" onclick="speak('Isnin')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Selasa</td><td class="thai">วันอังคาร</td><td class="read">เซอลาซา</td><td><button class="speak-btn" onclick="speak('Selasa')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Rabu</td><td class="thai">วันพุธ</td><td class="read">ราบู</td><td><button class="speak-btn" onclick="speak('Rabu')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Khamis</td><td class="thai">วันพฤหัสบดี</td><td class="read">คามิศ</td><td><button class="speak-btn" onclick="speak('Khamis')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Jumaat</td><td class="thai">วันศุกร์</td><td class="read">ญูมาอัต</td><td><button class="speak-btn" onclick="speak('Jumaat')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Sabtu</td><td class="thai">วันเสาร์</td><td class="read">ซับตู</td><td><button class="speak-btn" onclick="speak('Sabtu')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Ahad</td><td class="thai">วันอาทิตย์</td><td class="read">อาฮัด</td><td><button class="speak-btn" onclick="speak('Ahad')"><i class="fas fa-volume-up"></i></button></td></tr>
+                </tbody>
+            </table>
+            <div class="example-box">
+                <strong>ตัวอย่างประโยค:</strong> <span class="malay-sentence">Hari ini hari Jumaat.</span> <span class="read">(ฮารี อินี ฮารี ญูมาอัต)</span> — วันนี้เป็นวันศุกร์
+            </div>
+        </div>
+
+        <!-- ================= Category 6: Colors ================= -->
+        <div class="vocab-box" id="vocab-color" data-category="color">
+            <div class="vocab-header">
+                <h2><span class="cat-num">6</span> <i class="fas fa-palette"></i> สี (Warna)</h2>
+                <a href="https://www.youtube.com/results?search_query=malay+colors" target="_blank" rel="noopener" class="audio-btn">
+                    <i class="fas fa-volume-up"></i> ฝึกออกเสียง
+                </a>
+            </div>
+            <table class="vocab-table">
+                <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th><th></th></tr></thead>
+                <tbody>
+                    <tr><td class="malay">Merah</td><td class="thai">สีแดง</td><td class="read">เมอราฮ์</td><td><button class="speak-btn" onclick="speak('Merah')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Biru</td><td class="thai">สีน้ำเงิน</td><td class="read">บีรู</td><td><button class="speak-btn" onclick="speak('Biru')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Hijau</td><td class="thai">สีเขียว</td><td class="read">ฮีจาว</td><td><button class="speak-btn" onclick="speak('Hijau')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Kuning</td><td class="thai">สีเหลือง</td><td class="read">คูนิง</td><td><button class="speak-btn" onclick="speak('Kuning')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Hitam</td><td class="thai">สีดำ</td><td class="read">ฮีตัม</td><td><button class="speak-btn" onclick="speak('Hitam')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Putih</td><td class="thai">สีขาว</td><td class="read">ปูติฮ์</td><td><button class="speak-btn" onclick="speak('Putih')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Ungu</td><td class="thai">สีม่วง</td><td class="read">อูงู</td><td><button class="speak-btn" onclick="speak('Ungu')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Oren</td><td class="thai">สีส้ม</td><td class="read">โอเรน</td><td><button class="speak-btn" onclick="speak('Oren')"><i class="fas fa-volume-up"></i></button></td></tr>
+                </tbody>
+            </table>
+            <div class="example-box">
+                <strong>ตัวอย่างประโยค:</strong> <span class="malay-sentence">Baju saya berwarna hijau.</span> <span class="read">(บาจู ซายา เบอร์วาร์นา ฮีจาว)</span> — เสื้อของฉันเป็นสีเขียว
+            </div>
+        </div>
+
+        <!-- ================= Category 7: Food ================= -->
+        <div class="vocab-box" id="vocab-food" data-category="food">
+            <div class="vocab-header">
+                <h2><span class="cat-num">7</span> <i class="fas fa-utensils"></i> อาหารและเครื่องดื่ม (Makanan dan Minuman)</h2>
+                <a href="https://www.youtube.com/results?search_query=malay+food+vocabulary" target="_blank" rel="noopener" class="audio-btn">
+                    <i class="fas fa-volume-up"></i> ฝึกออกเสียง
+                </a>
+            </div>
+            <table class="vocab-table">
+                <thead><tr><th>ภาษามลายู</th><th>ภาษาไทย</th><th>คำอ่าน</th><th></th></tr></thead>
+                <tbody>
+                    <tr><td class="malay">Nasi</td><td class="thai">ข้าว</td><td class="read">นาซี</td><td><button class="speak-btn" onclick="speak('Nasi')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Air</td><td class="thai">น้ำ</td><td class="read">อายีร์</td><td><button class="speak-btn" onclick="speak('Air')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Roti</td><td class="thai">ขนมปัง</td><td class="read">โรตี</td><td><button class="speak-btn" onclick="speak('Roti')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Ayam</td><td class="thai">ไก่</td><td class="read">อายัม</td><td><button class="speak-btn" onclick="speak('Ayam')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Ikan</td><td class="thai">ปลา</td><td class="read">อีกัน</td><td><button class="speak-btn" onclick="speak('Ikan')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Sayur</td><td class="thai">ผัก</td><td class="read">ซายูร์</td><td><button class="speak-btn" onclick="speak('Sayur')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Buah</td><td class="thai">ผลไม้</td><td class="read">บูวะฮ์</td><td><button class="speak-btn" onclick="speak('Buah')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Susu</td><td class="thai">นม</td><td class="read">ซูซู</td><td><button class="speak-btn" onclick="speak('Susu')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Kopi</td><td class="thai">กาแฟ</td><td class="read">โกปี</td><td><button class="speak-btn" onclick="speak('Kopi')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Teh</td><td class="thai">ชา</td><td class="read">เตะฮ์</td><td><button class="speak-btn" onclick="speak('Teh')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Pedas</td><td class="thai">เผ็ด</td><td class="read">เปอดัส</td><td><button class="speak-btn" onclick="speak('Pedas')"><i class="fas fa-volume-up"></i></button></td></tr>
+                    <tr><td class="malay">Manis</td><td class="thai">หวาน</td><td class="read">มานิส</td><td><button class="speak-btn" onclick="speak('Manis')"><i class="fas fa-volume-up"></i></button></td></tr>
+                </tbody>
+            </table>
+            <div class="example-box">
+                <strong>ตัวอย่างประโยค:</strong> <span class="malay-sentence">Saya makan nasi dan ayam.</span> <span class="read">(ซายา มากัน นาซี ดัน อายัม)</span> — ฉันกินข้าวและไก่
+            </div>
+        </div>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- Bottom navigation -->
+        <div style="text-align:center; margin-top: 1rem;">
+            <a href="index.html" class="back-btn" style="font-size:1rem; padding:0.7rem 2rem;">
+                <i class="fas fa-home"></i> กลับหน้าหลัก
+            </a>
+        </div>
+    </div>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="กลับขึ้นด้านบน">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <p><i class="fas fa-mosque"></i> สื่อการเรียนรู้ภาษามลายู ชั้นมัธยมศึกษาปีที่ 1</p>
+        <div class="footer-links">
+            <a href="index.html"><i class="fas fa-home"></i> หน้าหลัก</a>
+            <a href="lessons.html"><i class="fas fa-book-open"></i> บทเรียน</a>
+            <a href="vocab.html"><i class="fas fa-book"></i> คำศัพท์</a>
+            <a href="mailto:cikgu.nureeda@example.com"><i class="fas fa-envelope"></i> ติดต่อ</a>
+        </div>
+        <div class="footer-teacher">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>ผู้สอน: <strong>Cikgu Nureeda Luebaesa</strong></span>
+        </div>
+        <p style="margin-top: 1rem; opacity: 0.7; font-size: 0.8rem;">
+            <i class="fas fa-heart"></i> พัฒนาเพื่อการเรียนรู้อย่างมีความสุข | กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ
+        </p>
+    </footer>
+
+    <script>
+        // Speech synthesis for Malay words
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ms-MY'; // Malay (Malaysia)
+                utterance.rate = 0.85;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('เบราว์เซอร์ของคุณไม่รองรับการออกเสียง');
+            }
+        }
+
+        // Search/Filter function
+        function filterVocab() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const boxes = document.querySelectorAll('.vocab-box');
+            let visibleCount = 0;
+            let totalVisibleRows = 0;
+
+            boxes.forEach(box => {
+                const rows = box.querySelectorAll('tbody tr');
+                let boxVisibleRows = 0;
+
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (query === '' || text.includes(query)) {
+                        row.style.display = '';
+                        boxVisibleRows++;
+                        totalVisibleRows++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+
+                if (boxVisibleRows > 0) {
+                    box.style.display = '';
+                    visibleCount++;
+                } else {
+                    box.style.display = 'none';
+                }
+            });
+
+            // Show/hide no results message
+            const noResults = document.getElementById('noResults');
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+                document.getElementById('resultCount').textContent = 'ไม่พบผลลัพธ์';
+            } else {
+                noResults.style.display = 'none';
+                document.getElementById('resultCount').textContent = `พบ ${totalVisibleRows} คำ`;
+            }
+        }
+
+        // Category filter
+        function filterCategory(category, btn) {
+            // Update active button
+            document.querySelectorAll('.quick-filters button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Clear search input
+            document.getElementById('searchInput').value = '';
+
+            const boxes = document.querySelectorAll('.vocab-box');
+            let totalVisibleRows = 0;
+
+            boxes.forEach(box => {
+                if (category === 'all' || box.dataset.category === category) {
+                    box.style.display = '';
+                    // Restore all rows
+                    box.querySelectorAll('tbody tr').forEach(row => row.style.display = '');
+                    totalVisibleRows += box.querySelectorAll('tbody tr').length;
+                } else {
+                    box.style.display = 'none';
+                }
+            });
+
+            document.getElementById('noResults').style.display = 'none';
+            document.getElementById('resultCount').textContent = `พบ ${totalVisibleRows} คำ`;
+
+            // Smooth scroll to first visible box
+            if (category !== 'all') {
+                const firstVisible = document.querySelector(`.vocab-box[data-category="${category}"]`);
+                if (firstVisible) {
+                    setTimeout(() => {
+                        firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                }
+            }
+        }
+
+        // Back to top button visibility
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 400) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เคล็ดลับการเรียน | ภาษามลายู ม.1</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --islamic-green: #0b4d3c;
+            --islamic-green-dark: #073328;
+            --islamic-green-light: #1a7a5e;
+            --islamic-gold: #c9a227;
+            --islamic-gold-light: #e8c547;
+            --islamic-gold-pale: #f5e6b8;
+            --islamic-cream: #fdfaf2;
+            --islamic-cream-dark: #f5efdc;
+            --islamic-teal: #1e7a6e;
+            --islamic-text: #2c2416;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--islamic-cream);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(201, 162, 39, 0.06) 0%, transparent 20%),
+                radial-gradient(circle at 75% 75%, rgba(11, 77, 60, 0.06) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M20 20 L60 20 L60 60 L20 60 Z'/%3E%3Ccircle cx='40' cy='40' r='15'/%3E%3C/g%3E%3C/svg%3E");
+            color: var(--islamic-text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .islamic-border-top {
+            height: 8px;
+            background: repeating-linear-gradient(90deg, var(--islamic-gold) 0px, var(--islamic-gold) 15px, var(--islamic-green) 15px, var(--islamic-green) 30px);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--islamic-green-dark) 0%, var(--islamic-green) 50%, var(--islamic-green-light) 100%);
+            color: white;
+            padding: 1.8rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 8px 25px rgba(7, 51, 40, 0.35);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--islamic-gold);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.15' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        header > * { position: relative; z-index: 1; }
+
+        header h1 {
+            font-family: 'Amiri', 'Kanit', serif;
+            font-size: 2rem;
+            color: var(--islamic-gold-pale);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        header h1 i { color: var(--islamic-gold-light); margin-right: 10px; }
+
+        header p {
+            font-size: 1rem;
+            color: var(--islamic-cream);
+            opacity: 0.95;
+            margin-top: 0.3rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+            padding: 0.55rem 1.4rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 12px rgba(201, 162, 39, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .back-btn:hover { transform: translateY(-2px); }
+
+        /* Navigation */
+        nav {
+            background: var(--islamic-cream-dark);
+            box-shadow: 0 4px 12px rgba(7, 51, 40, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--islamic-gold);
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        nav ul li a {
+            display: inline-block;
+            padding: 0.9rem 1.1rem;
+            color: var(--islamic-green-dark);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.25s;
+            border-bottom: 3px solid transparent;
+            border-radius: 8px 8px 0 0;
+        }
+
+        nav ul li a:hover {
+            background: rgba(201, 162, 39, 0.15);
+            border-bottom-color: var(--islamic-gold);
+            color: var(--islamic-green);
+        }
+
+        nav ul li a i { margin-right: 5px; color: var(--islamic-gold); }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--islamic-gold);
+            margin: 0.5rem 0 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* Intro */
+        .intro-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px rgba(11, 77, 60, 0.08);
+            border: 2px solid var(--islamic-gold-pale);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--islamic-green), var(--islamic-gold), var(--islamic-teal), var(--islamic-gold), var(--islamic-green));
+        }
+
+        .intro-card h2 {
+            font-size: 1.4rem;
+            color: var(--islamic-green-dark);
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .intro-card h2 i { color: var(--islamic-gold); }
+
+        .intro-card p {
+            font-size: 0.95rem;
+            color: #4a4030;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--islamic-green-dark);
+            margin: 2rem 0 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 6px solid var(--islamic-gold);
+            padding-left: 18px;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title i { color: var(--islamic-gold); font-size: 1.4rem; }
+
+        /* Tips Grid */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 22px;
+            padding: 1.6rem;
+            box-shadow: 0 8px 20px rgba(11, 77, 60, 0.07);
+            border: 2px solid var(--islamic-gold-pale);
+            transition: transform 0.25s, box-shadow 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--islamic-green), var(--islamic-gold));
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 32px rgba(11, 77, 60, 0.13);
+            border-color: var(--islamic-gold);
+        }
+
+        .tip-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 3px solid var(--islamic-gold);
+            margin-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .tip-card:hover .tip-icon {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        .tip-card h3 {
+            font-size: 1.15rem;
+            color: var(--islamic-green-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-card p {
+            font-size: 0.92rem;
+            color: #4a4030;
+            margin-bottom: 0.8rem;
+        }
+
+        .tip-card .tip-extra {
+            background: var(--islamic-cream-dark);
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            font-size: 0.85rem;
+            color: var(--islamic-teal);
+            border-left: 3px solid var(--islamic-gold);
+        }
+
+        .tip-card .tip-extra i {
+            color: var(--islamic-gold);
+            margin-right: 4px;
+        }
+
+        /* Category color variations */
+        .tip-card:nth-child(1)::before { background: linear-gradient(90deg, #ff6b6b, #ee5a5a); }
+        .tip-card:nth-child(1) .tip-icon { background: linear-gradient(135deg, #ff6b6b, #ee5a5a); }
+        .tip-card:nth-child(2)::before { background: linear-gradient(90deg, #f7b731, #e8a91e); }
+        .tip-card:nth-child(2) .tip-icon { background: linear-gradient(135deg, #f7b731, #e8a91e); }
+        .tip-card:nth-child(3)::before { background: linear-gradient(90deg, #20bf6b, #19a55a); }
+        .tip-card:nth-child(3) .tip-icon { background: linear-gradient(135deg, #20bf6b, #19a55a); }
+        .tip-card:nth-child(4)::before { background: linear-gradient(90deg, #4b7bec, #3a68d4); }
+        .tip-card:nth-child(4) .tip-icon { background: linear-gradient(135deg, #4b7bec, #3a68d4); }
+        .tip-card:nth-child(5)::before { background: linear-gradient(90deg, #a55eea, #9243da); }
+        .tip-card:nth-child(5) .tip-icon { background: linear-gradient(135deg, #a55eea, #9243da); }
+        .tip-card:nth-child(6)::before { background: linear-gradient(90deg, #fd79a8, #f06595); }
+        .tip-card:nth-child(6) .tip-icon { background: linear-gradient(135deg, #fd79a8, #f06595); }
+
+        /* Routine table */
+        .routine-wrap {
+            background: white;
+            border-radius: 22px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px rgba(11, 77, 60, 0.08);
+            border: 2px solid var(--islamic-gold-pale);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .routine-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        .routine-table th {
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            padding: 0.85rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .routine-table th:first-child { border-radius: 12px 0 0 0; }
+        .routine-table th:last-child { border-radius: 0 12px 0 0; }
+
+        .routine-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--islamic-gold-pale);
+            font-size: 0.9rem;
+            color: #3a3025;
+        }
+
+        .routine-table tr:last-child td { border-bottom: none; }
+
+        .routine-table tbody tr:hover { background: rgba(201, 162, 39, 0.08); }
+
+        .routine-table .day {
+            font-weight: 600;
+            color: var(--islamic-green-dark);
+            white-space: nowrap;
+        }
+
+        .routine-table .activity-text { color: #4a4030; }
+
+        .routine-table .duration {
+            text-align: center;
+            font-weight: 600;
+            color: var(--islamic-teal);
+            white-space: nowrap;
+        }
+
+        /* Do / Don't grid */
+        .dodont-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .do-box, .dont-box {
+            background: white;
+            border-radius: 22px;
+            padding: 1.6rem;
+            box-shadow: 0 8px 20px rgba(11, 77, 60, 0.07);
+            border: 2px solid;
+        }
+
+        .do-box {
+            border-color: #7ee8b1;
+        }
+
+        .dont-box {
+            border-color: #ffb3b3;
+        }
+
+        .do-box h3 {
+            color: #0e7a44;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dont-box h3 {
+            color: #d63031;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .do-box h3 i { color: #20bf6b; }
+        .dont-box h3 i { color: #ff6b6b; }
+
+        .do-box ul, .dont-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .do-box ul li, .dont-box ul li {
+            padding: 0.55rem 0 0.55rem 1.8rem;
+            position: relative;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .do-box ul li:last-child, .dont-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        .do-box ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            color: #20bf6b;
+            background: #e8f7ee;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .dont-box ul li::before {
+            content: '\f00d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            color: #ff6b6b;
+            background: #ffe8e8;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        /* Memory techniques */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .memory-card {
+            background: linear-gradient(135deg, #fff9e6, #fffdf5);
+            border-radius: 16px;
+            padding: 1.3rem;
+            border: 2px solid var(--islamic-gold-pale);
+            transition: all 0.25s;
+        }
+
+        .memory-card:hover {
+            border-color: var(--islamic-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(201, 162, 39, 0.15);
+        }
+
+        .memory-card .mem-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+            border: 2px solid var(--islamic-green);
+        }
+
+        .memory-card h4 {
+            font-size: 1rem;
+            color: var(--islamic-green-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .memory-card p {
+            font-size: 0.88rem;
+            color: #4a4030;
+            line-height: 1.5;
+        }
+
+        .memory-card .example {
+            margin-top: 0.6rem;
+            padding: 0.5rem 0.7rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid var(--islamic-gold);
+            font-size: 0.82rem;
+            color: var(--islamic-teal);
+        }
+
+        /* Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 18px;
+            padding: 1.3rem;
+            border: 2px solid var(--islamic-gold-pale);
+            text-align: center;
+            transition: all 0.25s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .resource-card:hover {
+            border-color: var(--islamic-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(11, 77, 60, 0.12);
+        }
+
+        .resource-card .res-icon {
+            font-size: 2rem;
+            color: var(--islamic-gold);
+            margin-bottom: 0.6rem;
+        }
+
+        .resource-card h4 {
+            font-size: 1rem;
+            color: var(--islamic-green-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .resource-card p {
+            font-size: 0.85rem;
+            color: #6b5d45;
+        }
+
+        /* Quote box */
+        .quote-box {
+            background: linear-gradient(135deg, var(--islamic-green-dark), var(--islamic-green));
+            color: var(--islamic-gold-pale);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            border: 3px solid var(--islamic-gold);
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.1' stroke-width='0.6'%3E%3Cpath d='M25 0 L50 25 L25 50 L0 25 Z'/%3E%3Ccircle cx='25' cy='25' r='10'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        .quote-box > * { position: relative; z-index: 1; }
+
+        .quote-box i {
+            color: var(--islamic-gold);
+            font-size: 1.8rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .quote-box p {
+            font-size: 1.1rem;
+            font-style: italic;
+            font-family: 'Amiri', serif;
+            letter-spacing: 0.3px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quote-box .quote-source {
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            font-style: normal;
+            opacity: 0.85;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        /* Progress checklist */
+        .checklist-card {
+            background: white;
+            border-radius: 22px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px rgba(11, 77, 60, 0.08);
+            border: 2px solid var(--islamic-gold-pale);
+            margin-bottom: 2rem;
+        }
+
+        .checklist-card h3 {
+            color: var(--islamic-green-dark);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checklist-card h3 i { color: var(--islamic-gold); }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 0.7rem;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.7rem 1rem;
+            background: var(--islamic-cream-dark);
+            border-radius: 10px;
+            border-left: 3px solid var(--islamic-gold);
+            font-size: 0.9rem;
+            color: #3a3025;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checklist li:hover {
+            background: var(--islamic-gold-pale);
+        }
+
+        .checklist li input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--islamic-green);
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .checklist li input[type="checkbox"]:checked {
+            background: var(--islamic-green);
+        }
+
+        .checklist li input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--islamic-gold-light);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .checklist li.done {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        /* Divider */
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 2.5rem 0;
+            color: var(--islamic-gold);
+            font-size: 1.1rem;
+        }
+
+        .divider-ornament::before,
+        .divider-ornament::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--islamic-gold), transparent);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(135deg, var(--islamic-green-dark) 0%, #0a2e23 100%);
+            color: var(--islamic-cream);
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--islamic-gold);
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        footer > * { position: relative; z-index: 1; }
+        footer i { color: var(--islamic-gold); margin: 0 4px; }
+
+        .footer-teacher {
+            margin-top: 1rem;
+            padding: 0.6rem 1.4rem;
+            border: 2px solid var(--islamic-gold);
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--islamic-gold-pale);
+            font-size: 0.9rem;
+            background: rgba(201, 162, 39, 0.1);
+        }
+
+        .footer-teacher strong { color: #fff; }
+
+        .footer-links {
+            margin-top: 0.6rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--islamic-cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--islamic-gold-light); }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--islamic-green), var(--islamic-green-light));
+            color: var(--islamic-gold-pale);
+            border: 2px solid var(--islamic-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(11, 77, 60, 0.3);
+            transition: all 0.25s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99;
+        }
+
+        .back-to-top.show { opacity: 1; visibility: visible; }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(135deg, var(--islamic-gold), var(--islamic-gold-light));
+            color: var(--islamic-green-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dodont-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .section-title { font-size: 1.3rem; }
+            nav ul li a { padding: 0.7rem 0.8rem; font-size: 0.78rem; }
+            .bismillah { font-size: 1.3rem; }
+            .quote-box p { font-size: 0.95rem; }
+            .intro-card, .tip-card, .routine-wrap { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="islamic-border-top"></div>
+
+    <!-- Header -->
+    <header>
+        <h1><i class="fas fa-lightbulb"></i> เคล็ดลับการเรียนภาษามลายู</h1>
+        <p>รายวิชาภาษามลายู | ชั้นมัธยมศึกษาปีที่ 1 | Cikgu Nureeda Luebaesa</p>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> กลับหน้าหลัก</a>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#techniques"><i class="fas fa-brain"></i> เทคนิคการเรียน</a></li>
+            <li><a href="#routine"><i class="fas fa-calendar-day"></i> ตารางฝึกฝน</a></li>
+            <li><a href="#memory"><i class="fas fa-memory"></i> เทคนิคจำศัพท์</a></li>
+            <li><a href="#dodont"><i class="fas fa-check-double"></i> ควร/ไม่ควร</a></li>
+            <li><a href="#resources"><i class="fas fa-link"></i> แหล่งเรียนรู้</a></li>
+            <li><a href="#checklist"><i class="fas fa-tasks"></i> เป้าหมาย</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+
+        <!-- Intro -->
+        <div class="intro-card">
+            <h2><i class="fas fa-star"></i> เรียนภาษามลายูให้สนุกและได้ผล</h2>
+            <p>ภาษามลายูเป็นภาษาที่ใกล้ชิดกับภาษาไทย ทั้งคำยืมและโครงสร้างประโยค ทำให้คนไทยเรียนได้ไม่ยาก หากมีเทคนิคที่ดีและฝึกฝนอย่างสม่ำเสมอ หน้าเว็บนี้รวบรวมเคล็ดลับจากประสบการณ์จริงของครูและผู้เรียนที่ประสบความสำเร็จ</p>
+        </div>
+
+        <!-- ================= Techniques Section ================= -->
+        <h2 class="section-title" id="techniques"><i class="fas fa-brain"></i> 6 เทคนิคการเรียนภาษามลายู</h2>
+        <div class="tips-grid">
+
+            <div class="tip-card">
+                <div class="tip-icon"><i class="fas fa-headphones"></i></div>
+                <h3>1. ฟังทุกวัน</h3>
+                <p>การฟังเป็นทักษะพื้นฐานที่สำคัญที่สุด เริ่มจากการฟังเพลงภาษามลายู ฟังคลิปสั้น ๆ หรือดูการ์ตูนภาษามลายูวันละ 10–15 นาที จะช่วยให้หูคุ้นเคยกับเสียงและจังหวะภาษา</p>
+                <div class="tip-extra">
+                    <i class="fas fa-lightbulb"></i> <strong>แนะนำ:</strong> ฟังเพลงมาเลย์ก่อนนอน แล้วลองร้องตาม
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon"><i class="fas fa-pen"></i></div>
+                <h3>2. จดคำศัพท์ทุกวัน</h3>
+                <p>เขียนคำศัพท์ใหม่วันละ 5 คำ ลงในสมุดเล่มเล็ก พร้อมคำอ่านและตัวอย่างประโยค สะสมไปเรื่อย ๆ จะได้คำศัพท์กว่า 150 คำในหนึ่งเดือน</p>
+                <div class="tip-extra">
+                    <i class="fas fa-lightbulb"></i> <strong>แนะนำ:</strong> ใช้สมุดโน้ตสีทองหรือสมุดเล่มเล็กพกพาได้
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon"><i class="fas fa-user-friends"></i></div>
+                <h3>3. ฝึกกับเพื่อน</h3>
+                <p>จัดกลุ่มเพื่อน 2–3 คน ฝึกสนทนาภาษามลายูในห้องเรียนหรือช่วงพักกลางวัน ลองทักทาย ถามสารทุกข์สุกดิบ และตอบคำถามง่าย ๆ</p>
+                <div class="tip-extra">
+                    <i class="fas fa-lightbulb"></i> <strong>แนะนำ:</strong> ตั้งกฎ "พูดมลายูวันละ 3 ประโยค" กับเพื่อน
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon"><i class="fas fa-film"></i></div>
+                <h3>4. ดูสื่อภาษามลายู</h3>
+                <p>ดูการ์ตูน ภาพยนตร์ หรือรายการทีวีภาษามลายูที่มีคำบรรยายไทย จะช่วยฝึกการฟังและเรียนรู้สำนวนที่ใช้จริงในชีวิตประจำวัน</p>
+                <div class="tip-extra">
+                    <i class="fas fa-lightbulb"></i> <strong>แนะนำ:</strong> เริ่มจาก Upin &amp; Ipin ซึ่งมีคำศัพท์ง่าย
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon"><i class="fas fa-microphone-alt"></i></div>
+                <h3>5. ออกเสียงดัง ๆ</h3>
+                <p>ฝึกออกเสียงคำศัพท์และประโยคให้ดังฟังชัด อย่ากลัวผิด เพราะการออกเสียงบ่อย ๆ จะช่วยให้ปากและลิ้นคุ้นเคยกับเสียงภาษามลายู</p>
+                <div class="tip-extra">
+                    <i class="fas fa-lightbulb"></i> <strong>แนะนำ:</strong> อัดเสียงตัวเองแล้วฟังเทียบกับเจ้าของภาษา
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon"><i class="fas fa-gamepad"></i></div>
+                <h3>6. เล่นเกมภาษา</h3>
+                <p>ใช้เกมออนไลน์ แอปพลิเคชัน หรือบัตรคำศัพท์ (Flashcards) ในการทบทวนคำศัพท์ ทำให้การเรียนสนุกไม่น่าเบื่อ</p>
+                <div class="tip-extra">
+                    <i class="fas fa-lightbulb"></i> <strong>แนะนำ:</strong> ลองใช้ Quizlet หรือ Wordwall
+                </div>
+            </div>
+        </div>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Routine Section ================= -->
+        <h2 class="section-title" id="routine"><i class="fas fa-calendar-day"></i> ตารางฝึกฝนรายสัปดาห์</h2>
+        <div class="routine-wrap">
+            <p style="font-size:0.95rem; color:#4a4030; margin-bottom:1rem;">แนะนำให้ฝึกภาษามลายูทุกวัน วันละ 15–20 นาที ตามตารางด้านล่างนี้</p>
+            <table class="routine-table">
+                <thead>
+                    <tr>
+                        <th style="width:20%;">วัน</th>
+                        <th style="width:60%;">กิจกรรมฝึกฝน</th>
+                        <th style="width:20%;">เวลา</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="day"><i class="fas fa-calendar-day" style="color:#ff6b6b;"></i> จันทร์</td>
+                        <td class="activity-text">ฟังเพลงภาษามลายู + จดคำศัพท์ใหม่ 5 คำ</td>
+                        <td class="duration">15 นาที</td>
+                    </tr>
+                    <tr>
+                        <td class="day"><i class="fas fa-calendar-day" style="color:#f7b731;"></i> อังคาร</td>
+                        <td class="activity-text">ทบทวนคำศัพท์ด้วยบัตรคำ + ออกเสียงตาม</td>
+                        <td class="duration">15 นาที</td>
+                    </tr>
+                    <tr>
+                        <td class="day"><i class="fas fa-calendar-day" style="color:#20bf6b;"></i> พุธ</td>
+                        <td class="activity-text">ฝึกสนทนากับเพื่อน 3 ประโยค + เขียนบันทึกสั้น ๆ</td>
+                        <td class="duration">20 นาที</td>
+                    </tr>
+                    <tr>
+                        <td class="day"><i class="fas fa-calendar-day" style="color:#4b7bec;"></i> พฤหัสบดี</td>
+                        <td class="activity-text">ดูคลิปวิดีโอภาษามลายู + เล่นเกมคำศัพท์</td>
+                        <td class="duration">20 นาที</td>
+                    </tr>
+                    <tr>
+                        <td class="day"><i class="fas fa-calendar-day" style="color:#a55eea;"></i> ศุกร์</td>
+                        <td class="activity-text">อ่านบทเรียนใน lessons.html + ทำแบบฝึกหัด</td>
+                        <td class="duration">20 นาที</td>
+                    </tr>
+                    <tr>
+                        <td class="day"><i class="fas fa-calendar-day" style="color:#fd79a8;"></i> เสาร์</td>
+                        <td class="activity-text">ทบทวนคำศัพท์ทั้งหมดใน vocab.html + เล่นเกม</td>
+                        <td class="duration">30 นาที</td>
+                    </tr>
+                    <tr>
+                        <td class="day"><i class="fas fa-calendar-day" style="color:#0b4d3c;"></i> อาทิตย์</td>
+                        <td class="activity-text">พักผ่อน + ดูหนัง/การ์ตูนภาษามลายูพร้อมคำบรรยาย</td>
+                        <td class="duration">30 นาที</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Memory Techniques ================= -->
+        <h2 class="section-title" id="memory"><i class="fas fa-memory"></i> เทคนิคการจำคำศัพท์</h2>
+        <div class="memory-grid">
+
+            <div class="memory-card">
+                <div class="mem-num">1</div>
+                <h4>เชื่อมโยงกับคำไทย</h4>
+                <p>ภาษามลายูมีคำยืมจากภาษาอาหรับและสันสกฤตที่คล้ายภาษาไทย ลองเชื่อมโยงความหมาย</p>
+                <div class="example">
+                    <strong>ตัวอย่าง:</strong> <em>Kitab</em> (กีตาบ) = หนังสือ → คล้าย "คัมภีร์"
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="mem-num">2</div>
+                <h4>สร้างเรื่องราว</h4>
+                <p>สร้างเรื่องราวสนุก ๆ เพื่อเชื่อมคำศัพท์หลายคำเข้าด้วยกัน จะช่วยให้จำได้นานขึ้น</p>
+                <div class="example">
+                    <strong>ตัวอย่าง:</strong> <em>Ayah</em> (พ่อ) + <em>Ibu</em> (แม่) + <em>Anak</em> (ลูก) = ครอบครัว
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="mem-num">3</div>
+                <h4>ใช้บัตรคำ (Flashcards)</h4>
+                <p>เขียนคำศัพท์ด้านหนึ่ง คำแปลอีกด้านหนึ่ง พลิกดูวันละ 10–15 ใบ จะช่วยจำได้เร็ว</p>
+                <div class="example">
+                    <strong>แนะนำ:</strong> ใช้แอป Quizlet สร้างบัตรคำดิจิทัล
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="mem-num">4</div>
+                <h4>วาดภาพประกอบ</h4>
+                <p>วาดภาพง่าย ๆ ประกอบคำศัพท์ จะช่วยให้สมองจดจำได้ดีขึ้น เพราะใช้ทั้งภาพและคำ</p>
+                <div class="example">
+                    <strong>ตัวอย่าง:</strong> วาดรูปหนังสือคู่กับคำว่า <em>Buku</em>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="mem-num">5</div>
+                <h4>ใช้ซ้ำแบบเว้นช่วง</h4>
+                <p>ทบทวนคำศัพท์หลังเรียน 1 วัน, 3 วัน, 1 สัปดาห์, 1 เดือน (Spaced Repetition)</p>
+                <div class="example">
+                    <strong>เทคนิค:</strong> ใช้แอป Anki ตั้งเวลาแจ้งเตือน
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="mem-num">6</div>
+                <h4>ออกเสียงและร้องเป็นเพลง</h4>
+                <p>การออกเสียงและร้องเป็นจังหวะจะช่วยให้จำได้ดี เพราะสมองจดจำเสียงและจังหวะได้ง่าย</p>
+                <div class="example">
+                    <strong>ตัวอย่าง:</strong> ร้องเพลงตัวเลข <em>Satu, dua, tiga...</em>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Do / Don't ================= -->
+        <h2 class="section-title" id="dodont"><i class="fas fa-check-double"></i> สิ่งที่ควรทำและไม่ควรทำ</h2>
+        <div class="dodont-grid">
+
+            <div class="do-box">
+                <h3><i class="fas fa-check-circle"></i> สิ่งที่ควรทำ (Lakukan)</h3>
+                <ul>
+                    <li>ฝึกทุกวัน แม้เพียง 10 นาที</li>
+                    <li>กล้าแสดงออก กล้าพูด กล้าผิด</li>
+                    <li>จดบันทึกคำศัพท์ใหม่สม่ำเสมอ</li>
+                    <li>ฟังเจ้าของภาษาให้มาก ๆ</li>
+                    <li>ตั้งเป้าหมายเล็ก ๆ ที่ทำได้จริง</li>
+                    <li>ทบทวนบทเรียนก่อนสอบล่วงหน้า</li>
+                    <li>ใช้ภาษามลายูในชีวิตประจำวัน</li>
+                </ul>
+            </div>
+
+            <div class="dont-box">
+                <h3><i class="fas fa-times-circle"></i> สิ่งที่ไม่ควรทำ (Jangan)</h3>
+                <ul>
+                    <li>เรียนแบบเร่งรัดก่อนสอบเท่านั้น</li>
+                    <li>กลัวผิดแล้วไม่กล้าพูด</li>
+                    <li>ท่องจำแบบไม่เข้าใจความหมาย</li>
+                    <li>ดูแต่ตำรา ไม่ฝึกฟัง–พูด</li>
+                    <li>ตั้งเป้าหมายใหญ่เกินไปจนท้อ</li>
+                    <li>ปล่อยให้คำศัพท์สะสมโดยไม่ทบทวน</li>
+                    <li>เปรียบเทียบตัวเองกับคนอื่น</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Resources ================= -->
+        <h2 class="section-title" id="resources"><i class="fas fa-link"></i> แหล่งเรียนรู้เพิ่มเติม</h2>
+        <div class="resources-grid">
+
+            <a href="https://www.malaylanguage.org/" target="_blank" rel="noopener" class="resource-card">
+                <div class="res-icon"><i class="fas fa-globe"></i></div>
+                <h4>MalayLanguage.org</h4>
+                <p>เว็บเรียนภาษามลายูออนไลน์ฟรี</p>
+            </a>
+
+            <a href="https://www.youtube.com/results?search_query=learn+malay+language" target="_blank" rel="noopener" class="resource-card">
+                <div class="res-icon"><i class="fab fa-youtube"></i></div>
+                <h4>YouTube</h4>
+                <p>วิดีโอสอนภาษามลายูมากมาย</p>
+            </a>
+
+            <a href="https://quizlet.com/subject/malay/" target="_blank" rel="noopener" class="resource-card">
+                <div class="res-icon"><i class="fas fa-clone"></i></div>
+                <h4>Quizlet</h4>
+                <p>บัตรคำดิจิทัลภาษามลายู</p>
+            </a>
+
+            <a href="https://wordwall.net/th/resource/17104630/malay-vocabulary" target="_blank" rel="noopener" class="resource-card">
+                <div class="res-icon"><i class="fas fa-gamepad"></i></div>
+                <h4>Wordwall</h4>
+                <p>เกมคำศัพท์ภาษามลายู</p>
+            </a>
+
+            <a href="https://www.lingohut.com/th/l83/เรียนภาษามลายู" target="_blank" rel="noopener" class="resource-card">
+                <div class="res-icon"><i class="fas fa-comments"></i></div>
+                <h4>LingoHut</h4>
+                <p>บทเรียนภาษามลายูพร้อมเสียง</p>
+            </a>
+
+            <a href="https://www.lexilogos.com/english/malay_dictionary.htm" target="_blank" rel="noopener" class="resource-card">
+                <div class="res-icon"><i class="fas fa-book"></i></div>
+                <h4>พจนานุกรมออนไลน์</h4>
+                <p>ค้นหาคำศัพท์ภาษามลายู</p>
+            </a>
+        </div>
+
+        <div class="divider-ornament"><i class="fas fa-star"></i> <i class="fas fa-moon"></i> <i class="fas fa-star"></i></div>
+
+        <!-- ================= Checklist ================= -->
+        <h2 class="section-title" id="checklist"><i class="fas fa-tasks"></i> เป้าหมายการเรียนของฉัน</h2>
+        <div class="checklist-card">
+            <h3><i class="fas fa-flag-checkered"></i> ติ๊กถูกเมื่อทำสำเร็จ (Goal Checklist)</h3>
+            <ul class="checklist" id="goalChecklist">
+                <li><input type="checkbox" id="goal1"><label for="goal1">ฟังเพลงภาษามลายูสัปดาห์ละ 3 ครั้ง</label></li>
+                <li><input type="checkbox" id="goal2"><label for="goal2">จดคำศัพท์ใหม่วันละ 5 คำ</label></li>
+                <li><input type="checkbox" id="goal3"><label for="goal3">ท่องคำศัพท์ได้ 100 คำ</label></li>
+                <li><input type="checkbox" id="goal4"><label for="goal4">แนะนำตัวเองเป็นภาษามลายูได้</label></li>
+                <li><input type="checkbox" id="goal5"><label for="goal5">สนทนากับเพื่อน 5 ประโยคได้</label></li>
+                <li><input type="checkbox" id="goal6"><label for="goal6">อ่านบทความสั้น ๆ ได้เข้าใจ</label></li>
+                <li><input type="checkbox" id="goal7"><label for="goal7">เขียนแนะนำตัว 8 ประโยคได้</label></li>
+                <li><input type="checkbox" id="goal8"><label for="goal8">สอบผ่านรายวิชาด้วยคะแนนดี</label></li>
+            </ul>
+            <p style="font-size:0.85rem; color:var(--islamic-teal); margin-top:1rem;">
+                <i class="fas fa-info-circle"></i> ความคืบหน้าของคุณจะถูกบันทึกไว้ในเบราว์เซอร์นี้
+            </p>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-box">
+            <i class="fas fa-quote-left"></i>
+            <p>“ผู้ที่เรียนรู้ภาษาของกลุ่มชนหนึ่ง ย่อมปลอดภัยจากภัยของพวกเขา”</p>
+            <div class="quote-source">— คำกล่าวในภาษาอาหรับ: من تعلم لغة قوم أمن مكرهم —</div>
+        </div>
+
+        <!-- Bottom navigation -->
+        <div style="text-align:center; margin-top: 2rem;">
+            <a href="index.html" class="back-btn" style="font-size:1rem; padding:0.7rem 2rem;">
+                <i class="fas fa-home"></i> กลับหน้าหลัก
+            </a>
+        </div>
+    </div>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="กลับขึ้นด้านบน">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <p><i class="fas fa-mosque"></i> สื่อการเรียนรู้ภาษามลายู ชั้นมัธยมศึกษาปีที่ 1</p>
+        <div class="footer-links">
+            <a href="index.html"><i class="fas fa-home"></i> หน้าหลัก</a>
+            <a href="lessons.html"><i class="fas fa-book-open"></i> บทเรียน</a>
+            <a href="vocab.html"><i class="fas fa-book"></i> คำศัพท์</a>
+            <a href="objectives.html"><i class="fas fa-bullseye"></i> จุดประสงค์</a>
+            <a href="activities.html"><i class="fas fa-gamepad"></i> กิจกรรม</a>
+            <a href="tips.html"><i class="fas fa-lightbulb"></i> เคล็ดลับ</a>
+        </div>
+        <div class="footer-teacher">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>ผู้สอน: <strong>Cikgu Nureeda Luebaesa</strong></span>
+        </div>
+        <p style="margin-top: 1rem; opacity: 0.7; font-size: 0.8rem;">
+            <i class="fas fa-heart"></i> พัฒนาเพื่อการเรียนรู้อย่างมีความสุข | กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ
+        </p>
+    </footer>
+
+    <script>
+        // Back to top button visibility
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 400) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Goal checklist persistence using localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('#goalChecklist input[type="checkbox"]');
+            checkboxes.forEach(function(cb) {
+                const key = 'goal_' + cb.id;
+                // Load saved state
+                if (localStorage.getItem(key) === 'true') {
+                    cb.checked = true;
+                    cb.closest('li').classList.add('done');
+                }
+                // Save on change
+                cb.addEventListener('change', function() {
+                    localStorage.setItem(key, cb.checked);
+                    if (cb.checked) {
+                        cb.closest('li').classList.add('done');
+                    } else {
+                        cb.closest('li').classList.remove('done');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
